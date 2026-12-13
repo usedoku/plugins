@@ -16,7 +16,7 @@ the code through a build, the items through their own gate.
 - Agree the set with the person: what one page is about, which fields it needs, how pages group into categories, and
   where the set lives. Where there's a Search Console or keyword connection, `keywords_search` and `serps_get` say
   which pages are worth making; without one they answer `needs_connection`, and you work from what the person knows.
-- Pages are built the way the `landing-page` skill says: sandbox, write reports, `bun x doku check`, commit,
+- Pages are built the way the `landing-page` skill says: sandbox, write reports, the site check, commit,
   publish, promote. Read it if you haven't.
 
 ## The tools
@@ -38,8 +38,8 @@ the code through a build, the items through their own gate.
 ### 1. Declare the collection and its pages
 
 In the sandbox, read `node_modules/@doku/site/docs/collections.md`, and `docs/files.md` before an item shows an image
-(an item's own image is a `d.image` upload; a logo shared by every page is imported in code): they match the framework version this site has
-installed. Then write:
+(an item's own image is a `d.image` upload; a logo shared by every page is imported in code): they match the framework version this site
+uses. Then write:
 
 - the collection, in `doku/collections/<name>.ts`, with a slug field, the fields a page needs, `facet: true` on what
   pages group by and `sort: true` on what they're ordered by;

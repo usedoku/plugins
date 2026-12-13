@@ -99,7 +99,7 @@ reached. `environment: "sandbox"` shows what your own sandbox received.
 
 ## Tracking a conversion on Doku's pages
 
-1. Read `node_modules/@doku/site/docs/events.md` in the sandbox: it matches the installed framework.
+1. Read `node_modules/@doku/site/docs/events.md` in the sandbox: it matches the framework in use.
 2. Declare the event in `doku/analytics/events.ts` with the properties you'll read later and `value: true` if it
    carries a purchase value. An event the site already sends keeps its name and properties. A form needs nothing: its
    submissions are `form_submit`.

@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 2.0.1
+
+- The skills point to Doku's tools for commands and addresses instead of spelling them out. What they teach is
+  unchanged.
+
 ## 2.0.0
 
 Doku's MCP tools were redesigned so the whole listing fits in about 195 KB instead of 535 KB. Old tool names are gone,

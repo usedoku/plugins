@@ -55,7 +55,7 @@ Then ask your agent to set up your Doku project, or to build a landing page.
 
 | Part                  | What it does                                                                   |
 | --------------------- | ------------------------------------------------------------------------------ |
-| `.mcp.json`           | Doku's MCP server, `https://mcp.usedoku.com`. Signing in is OAuth              |
+| MCP server            | Doku's MCP server. Signing in is OAuth                                         |
 | `skills/onboarding`   | Set up a project: the marketing document, the market and the competitors       |
 | `skills/stack`        | Pages on the domain and crawler counts, through Cloudflare, Vercel or by hand  |
 | `skills/landing-page` | Build, preview and publish a landing page, and A/B test it                     |

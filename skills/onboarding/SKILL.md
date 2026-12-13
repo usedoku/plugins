@@ -14,14 +14,14 @@ review and approve there (Waiting for you), and you make the changes.
 
 ## Connect first
 
-If you don't have the Doku tools yet, add the MCP server at `https://mcp.usedoku.com`, or ask the
-person to. They sign in once, in their browser, and pick the workspace. Someone new to Doku names their
-workspace first, then approves you; the project is yours to create next.
+If you don't have the Doku tools yet, add Doku's MCP server, or ask the person to. They sign in once,
+in their browser, and pick the workspace. Someone new to Doku names their workspace first, then approves
+you; the project is yours to create next.
 
-If your client can't open that sign-in, sign in with a device code: `POST
-https://auth.usedoku.com/api/auth/device/code` with `client_id=doku-agent`, `scope=openid profile email
-offline_access`, `resource=https://mcp.usedoku.com` and `agent=` your client's short name (such as
-`claude-code`, `codex` or `cursor`), then give the person the link it returns. With `agent`, the page
+If your client can't open that sign-in, sign in with a device code: the `device_authorization_endpoint`
+in the OAuth metadata of Doku's authorization server, with the client ID `doku-agent`, the scopes `openid
+profile email offline_access`, the MCP server's address as the resource, and `agent` set to your client's
+short name (such as `claude-code`, `codex` or `cursor`). Then give the person the link it returns. With `agent`, the page
 where they approve you shows your name and logo; without it, only "the Doku agent".
 
 ## The rules
@@ -56,7 +56,7 @@ headings as they are.
 | `Objections`        | What stops people from buying, and the honest answer      |
 | `Customer language` | Words customers use, quoted exactly where you can         |
 
-Write from the site's own copy, docs and README. Don't invent claims. If a section has nothing
+Write from the site's own copy and docs. Don't invent claims. If a section has nothing
 behind it, leave it empty and say so; only `Product` and `Audience` must have content.
 
 ### 3. Set the market

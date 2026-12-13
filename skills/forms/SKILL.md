@@ -33,13 +33,13 @@ editor's agent may recompute, and writes anything else only where the project le
 
 ## Adding a form
 
-1. In the sandbox, read `node_modules/@doku/site/docs/forms.md`, which matches the installed framework version.
+1. In the sandbox, read `node_modules/@doku/site/docs/forms.md`, which matches the framework version in use.
 2. Declare the form in `doku/forms/<name>.ts`, with its fields, any computed or derived fields, and its
    destinations. A destination names a connection a person made in Doku's Settings. If the one it needs isn't
    there, ask the person to make it; never put a secret or a URL with a key in the code.
-3. Render it on a page with `Form`, write until the report is `clean`, run `bun x doku check`, commit and publish to
+3. Render it on a page with `Form`, write until the report is `clean`, run Doku's site check, commit and publish to
    your sandbox.
-4. Send a submission yourself: in your sandbox a plain `curl` POST to the form, with no bot check, is stored as a
+4. Send a submission yourself: in your sandbox a plain POST to the form, with no bot check, is stored as a
    test (`_test: true`); the framework's forms doc shows the request. A `403` for the bot check means the request carried
    a `cf-turnstile-response` or went to Production: in your sandbox send none. Read it with `submissions_get`, and
    try each destination with `forms.destinations_test`.

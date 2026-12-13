@@ -7,7 +7,7 @@ description: Plan and set up how a project's pages reach its own domain and how 
 
 Two layers connect Doku to the site the person already runs:
 
-- **Pages**: Doku's pages on their own domain, in a subfolder (`acme.co/blog`) or on a subdomain (`go.acme.co`).
+- **Pages**: Doku's pages on their own domain, in a subfolder (such as `/blog`) or on a subdomain (such as `go.` before their domain).
 - **Crawlers**: which AI assistants, AI crawlers and search engines read their whole site, and which pages.
 
 Conversions on their own site wait until the person needs them; the `tracking` skill covers those.
@@ -48,7 +48,7 @@ Call `stack_get` with the project's slug. It gives you:
 
 ## 2. Say what Doku found
 
-Tell the person in a line, such as "acme.co runs on Vercel, with its DNS at Cloudflare", and what's already live
+Tell the person in a line, such as "the site runs on Vercel, with its DNS at Cloudflare", and what's already live
 or verified.
 
 ## 3. Propose a plan, starting from Doku's pick
@@ -152,7 +152,7 @@ theirs.
 ## 7. Tell search engines and agents
 
 Once a group is served, its `sitemap.xml` and `llms.txt` are at its address (host and prefix, in
-`stack.placements_list`), such as `https://acme.co/blog/sitemap.xml`. Doku makes them from what's live, so they never
+`stack.placements_list`), such as `/blog/sitemap.xml` on their domain. Doku makes them from what's live, so they never
 need updating.
 
 - On a subfolder, the site's own `robots.txt` is the person's: add `Sitemap: <the sitemap's address>` to it, in their
@@ -166,7 +166,7 @@ When the person chose manual setup, or Doku can't reach their DNS or server, wri
 - **A subdomain:** a CNAME from the name, such as `go`, to Doku's edge, where their DNS is managed. The project's
   domain step in Doku shows the exact record.
 - **A subfolder:** a rewrite of the path, and everything under it, to the project's origin host with Doku's headers,
-  on their server or in their app's config (nginx, Next.js middleware, `vercel.json`). `stack.placements_set`'s answer
+  on their server or in their app's config (nginx, Next.js middleware, Vercel's rewrites). `stack.placements_set`'s answer
   has every field; the domain step's "Add it yourself" shows the same as a snippet. If you have the repository, you
   can add it there.
 - **Crawlers:** the middleware, as above: `stack.crawlers_set` with `middleware` gives the snippet, and the person sets

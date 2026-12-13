@@ -25,7 +25,7 @@ your commit in a fresh container, runs every check, and puts it live in your san
 | `sandbox_set`, `sandbox_get`                       | Start the sandbox. Poll `sandbox_get` while it says `starting`      |
 | `files_get`, `files_set`, `files_update`           | Read and change files. Every write returns what it caused           |
 | `dev_errors_list`, `sandbox.dev_logs_list`         | The checks a write left `pending`, and the dev server's output      |
-| `commands_run`                                     | Run commands: `git` and `bun x doku check`                          |
+| `commands_run`                                     | Run commands in the sandbox: git and Doku's site check              |
 | `links_create` (kind preview)                      | A one-time link to your Working copy, to look at the page yourself  |
 | `links_create` (kind dashboard)                    | Show the person your Working copy in the dashboard, with no build   |
 | `builds_publish`, `builds_get`                     | Build a commit, to your sandbox or staged for Production            |
@@ -42,9 +42,9 @@ your commit in a fresh container, runs every check, and puts it live in your san
 
 Call `sandbox_set`. It clones the project, restores any unsaved work and starts the dev server on a session
 branch of its own. The sandbox sleeps after 5 minutes without work, with the work saved; when a tool says it's
-asleep, call `sandbox_set` again. Then read `AGENTS.md` and `node_modules/@doku/site/docs/README.md` with `files_get` (and
+asleep, call `sandbox_set` again. Then read the instructions file at the site's root and the index of `node_modules/@doku/site/docs/` with `files_get` (and
 `docs/files.md` before adding a logo, image, font or document), and
-the pages it lists. Those docs match the framework version this site has installed, so they win over anything
+the pages it lists. Those docs match the framework version this site uses, so they win over anything
 you remember. Look at the pages already there before adding one, and reuse what's in `components/`.
 
 ### 2. Write the page
@@ -76,7 +76,7 @@ clean version, and again after each change they asked for. If it says your sandb
 
 ### 3. Check and commit
 
-Run `bun x doku check` with `commands_run`: it is everything a publish would refuse. Then commit with git through
+Run Doku's site check with `commands_run`, whose description names it: it is everything a publish would refuse. Then commit through
 `commands_run`, with a message that says what the page is for. If `main` has moved (`sandbox_set`,
 `sandbox_get` and `builds_publish` say so, naming what went live), call `sandbox.update` first.
 
@@ -106,7 +106,7 @@ Tell them the build waits there, with the link `builds_publish` gives, and which
 they ask you to and the project lets agents promote; when it doesn't, `builds_publish` says so, and you don't offer to.
 
 A page group's first promote needs its placement: where the group lives, as `{ group, host, prefix }`, such as
-`{ "group": "lp", "host": "acme.makr.dev", "prefix": "/lp" }`. Use the host the refusal or the response names, and
+`{ "group": "lp", "host": "<host>", "prefix": "/lp" }`. Use the host the refusal or the response names, and
 ask the person where the group should live if they haven't said. Later promotes keep it.
 
 If a live build is wrong, `builds_rollback` to the one before it, with the same gate. It adds a revert commit, which
@@ -122,8 +122,8 @@ doesn't contain `main` is refused before anything builds.
 1. Call `sandbox.update`. Clean, it says which builds it brought in: publish again.
 2. Conflicted, the branch is left mid-merge, as git leaves it, and the answer lists each file, both sides of each
    conflict and who made `main`'s side (person, agent, build). Read each file and write it resolved, keeping both
-   people's work: `main`'s side is live. Never take a side wholesale (`--ours`, `--theirs`). Then
-   `git add -A && git commit --no-edit` through `commands_run` and publish again.
+   people's work: `main`'s side is live. Never take one side wholesale. Then
+   stage every file and finish the merge commit through `commands_run`, and publish again.
 3. Tell the person which build to promote (the new one) and that the out-of-date one can be declined.
 
 Your own promoted work is in `main`'s history (a promote is a merge commit), so merging `main` after your own
