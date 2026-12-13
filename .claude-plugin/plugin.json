@@ -1,0 +1,21 @@
+{
+  "name": "doku",
+  "displayName": "Doku",
+  "version": "1.0.0",
+  "description": "Run SEO, AEO and PPC from your agent, on the site and stack you already have.",
+  "author": {
+    "name": "Doku",
+    "url": "https://usedoku.com"
+  },
+  "homepage": "https://usedoku.com",
+  "repository": "https://github.com/usedoku/plugins",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://usedoku.com/legal/privacy",
+  "keywords": [
+    "seo",
+    "aeo",
+    "ppc",
+    "marketing",
+    "growth"
+  ]
+}

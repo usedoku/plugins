@@ -1,0 +1,15 @@
+{
+  "name": "doku",
+  "description": "Doku's plugin for agents: SEO, AEO and PPC on the site and stack you already have.",
+  "owner": {
+    "name": "Doku",
+    "url": "https://usedoku.com"
+  },
+  "plugins": [
+    {
+      "name": "doku",
+      "source": "./",
+      "description": "Run SEO, AEO and PPC from your agent, on the site and stack you already have."
+    }
+  ]
+}
