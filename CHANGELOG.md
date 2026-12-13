@@ -2,6 +2,10 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 1.0.1
+
+- The plugin's listing links to its documentation and to support.
+
 ## 1.0.0
 
 - The first public version. Doku's MCP server at `https://mcp.usedoku.com`, signed in with OAuth, and six skills:
