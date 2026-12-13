@@ -26,19 +26,18 @@ Call `stack_get` with the project's slug. It gives you:
 - `found`: where the domain runs, where its DNS is, and whether Cloudflare proxies it. It's null while Doku looks;
   call `stack_get` again in a minute.
 - `connections`: Cloudflare and Vercel, each with what the stack check found it doing (`roles`), the account
-  attached, your level on it, and what its sign-in doesn't allow (`lacks`).
-- `layers.pages` and `layers.crawlers`: every way, with how it works (`explain`), its `pros` and `cons`, whether
-  it's Doku's pick (`recommended`), how it stands (`status`), and the `next` step: who takes it (`doku`, `agent` or
-  `person`), what it is, and a link for the person.
-- `layers.pages.placements`: what's served on the domain or on its way there, with the active check's steps.
-  `layers.pages.groups`: the page groups a Production build has, the only ones you can place. `layers.pages.next`:
-  what comes first when there's none yet.
-- `layers.crawlers.method`: the project's one crawler method, so nothing is counted twice.
+  attached (`account`, `resourceName`), your `level` on it, and what its sign-in doesn't allow (`lacks`).
+- `pages` and `crawlers`: every way, with how it works (`explain`), its `pros` and `cons`, whether it's Doku's pick
+  (`recommended`), how it stands (`status`), and the `next` step: who takes it (`doku`, `agent` or `person`), what it
+  is, and a link for the person.
+- `pages.groups`: the page groups a Production build has, the only ones you can place. `pages.next`: what comes first
+  when there's none yet. What's served on the domain, or on its way there, is `stack.placements_list`'s.
+- `crawlers.method`: the project's one crawler method, so nothing is counted twice.
 
 | Status             | What it means                                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | `available`        | Possible now; `next` says how                                                                                                   |
-| `needs-connection` | The person connects the host in Doku; with an account connected, `connectors_use` picks its zone or project, as the person says |
+| `needs-connection` | The person connects the host in Doku; with an account connected, `connectors_set` picks its zone or project, as the person says |
 | `needs-permission` | The person reconnects and allows what `missing` names                                                                           |
 | `not-on-plan`      | The provider's plan doesn't include it                                                                                          |
 | `unavailable`      | Not possible on this stack; `reason` says why. Don't offer it                                                                   |
@@ -70,7 +69,7 @@ Setup places nothing: Doku's pages go on the domain at a page group's first prom
 
 ## 4. Set it up
 
-**Pages.** Call `placements_change` with the page group, the host and the prefix (`/` for a whole subdomain). A
+**Pages.** Call `stack.placements_set` with the page group, the host and the prefix (`/` for a whole subdomain). A
 group that isn't placed yet takes its first placement the same way. The answer is one of:
 
 - **Done, live now**: a move between hosts the project already serves.
@@ -90,21 +89,21 @@ group that isn't placed yet takes its first placement the same way. The answer i
 
 A group's first promote needs a placement: propose one that fits it, a subfolder or a subdomain, and the person
 approves it on Domain. Placing a group at a placement with no pages links it; `unlink: true` sends it back to its Doku
-address. A placement where the site has its own pages is on Standby (`layers.pages.addresses`): once the person has
+address. A placement where the site has its own pages is on Standby (`pages.addresses`): once the person has
 seen what changes on Domain, `switchTo: "live"`.
 
 On Vercel a subfolder goes through Doku's middleware: Doku adds the path to the settings it keeps on the Vercel
 project, and the deployed middleware answers it within a minute, with nothing for you to add. Where a Cloudflare zone
-could serve it too, pass `via: "cloudflare"` to `placements_change` for a Worker route instead. The approval page
+could serve it too, pass `via: "cloudflare"` to `stack.placements_set` for a Worker route instead. The approval page
 names which one before the person allows it.
 
-To take away an old address a group left, still redirecting or not, call `placements_change` with that address and
+To take away an old address a group left, still redirecting or not, call `stack.placements_set` with that address and
 `remove: true`. It goes at once, or asks first when something at a provider goes with it. Each removal takes back
 only what was made for its own address: its Worker route and records, with Doku's Worker on the zone when that's
 its last route, or its path in Doku's settings on Vercel. Removing several addresses back to back is fine; each approval lists only its own, and
 asking again for one already waiting on the approval page is refused until the person answers.
 
-**Crawlers.** Doku sets the method from the host when it sets the domain up. Call `crawlers_set` only to change it,
+**Crawlers.** Doku sets the method from the host when it sets the domain up. Call `stack.crawlers_set` only to change it,
 one method at a time:
 
 - `cloudflare`: Doku reads Cloudflare's analytics every 15 minutes, with up to a month of history. Nothing changes
@@ -129,7 +128,7 @@ they'll see: each change as a ticked line, which they can untick, and the link (
 for them. Nothing is made until they allow it, and the request lapses after 15 minutes. While it waits, `stack_get`
 shows the way as `setting-up` with the approval page as the person's next step.
 
-Then call `approval_resume` with the `invocation`:
+Then call `approvals_run` with the `invocation`:
 
 - `approval_pending`: they haven't answered yet. Wait, then call it again.
 - `approval_denied`: they denied it, or unticked every line. Don't ask again unless they want it.
@@ -152,8 +151,9 @@ theirs.
 
 ## 7. Tell search engines and agents
 
-Once a group is served, its placement in `stack_get` has `files`: the group's `sitemap.xml` and `llms.txt`, which Doku
-makes from what's live, so they never need updating.
+Once a group is served, its `sitemap.xml` and `llms.txt` are at its address (host and prefix, in
+`stack.placements_list`), such as `https://acme.co/blog/sitemap.xml`. Doku makes them from what's live, so they never
+need updating.
 
 - On a subfolder, the site's own `robots.txt` is the person's: add `Sitemap: <the sitemap's address>` to it, in their
   code, and deploy. If the site has its own `llms.txt` at the root, add the group's as a link under a heading of its
@@ -166,10 +166,10 @@ When the person chose manual setup, or Doku can't reach their DNS or server, wri
 - **A subdomain:** a CNAME from the name, such as `go`, to Doku's edge, where their DNS is managed. The project's
   domain step in Doku shows the exact record.
 - **A subfolder:** a rewrite of the path, and everything under it, to the project's origin host with Doku's headers,
-  on their server or in their app's config (nginx, Next.js middleware, `vercel.json`). `placements_change`'s answer
+  on their server or in their app's config (nginx, Next.js middleware, `vercel.json`). `stack.placements_set`'s answer
   has every field; the domain step's "Add it yourself" shows the same as a snippet. If you have the repository, you
   can add it there.
-- **Crawlers:** the middleware, as above: `crawlers_set` with `middleware` gives the snippet, and the person sets
+- **Crawlers:** the middleware, as above: `stack.crawlers_set` with `middleware` gives the snippet, and the person sets
   `DOKU_TRACK_KEY` from the Data sources settings. On a stack that isn't Next.js or Express, set the same method and
   post to the crawler events API that `stack_check`'s crawler layer describes.
 

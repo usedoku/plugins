@@ -44,7 +44,7 @@ for it. Creating one seeds its marketing document.
 ### 2. Fill in the marketing document
 
 Call `documents_get` with the project's slug. Then write what you found into the document's
-headings and call `documents_save` with `kind: "marketing"` and the `revision` you read. Keep the
+headings and call `documents_set` with `kind: "marketing"` and the `revision` you read. Keep the
 headings as they are.
 
 | Heading             | What goes there                                           |
@@ -64,7 +64,7 @@ behind it, leave it empty and say so; only `Product` and `Audience` must have co
 Call `projects_update` with `market`, a language and a country such as `en-US`, and the `revision` from
 `projects_list`. It's the home market Doku researches. The pages' languages are `locales` in `doku.config.ts`.
 
-Then check how the project measures: `tracking_settings`'s `measuring` says its currency (USD by default) and time
+Then check how the project measures: `tracking_get`'s `measuring` says its currency (USD by default) and time
 zone (UTC by default). If the market's currency differs (`tr-TR` sells in TRY, `de-DE` in EUR) or the person's zone
 does, propose them, and on their yes write `currency` and `timeZone` into `doku.config.ts` in the sandbox, as
 literals. The person's zone is in the prompt Analytics' settings drawer gives them, or ask.
@@ -79,7 +79,7 @@ If there really are none, call `competitors_set` with an empty list. That counts
 ### 5. Propose a starter list of prompts
 
 Once brand, market and competitors are saved, draft the questions people ask AI assistants when they look for what
-the product does. Read `prompts_track` with nothing first, try a few drafts with `prompt_check`, then propose the list
+the product does. Read `prompts_track` with nothing first, try a few drafts with `prompts.check`, then propose the list
 to the person with a line on why each. Track nothing until they approve it; then add what they approved. If there are
 no slots, say what tracking would show and go on. This step never blocks setup.
 
@@ -90,22 +90,22 @@ Production waits for the domain and the data sources. Call `stack_check`: it's t
 it means, and every layer's state, ways and next step. Follow it rather than this skill where they differ.
 
 - Tell the person in a line each what the domain and the data sources give, and ask whether to set them up now.
-  If they'd rather try Doku first, call `projects_sandbox` on their word, never on your own.
+  If they'd rather try Doku first, call `projects_update` with `sandbox: true` on their word, never on your own.
 - Set up what they agree to, one layer's `next` at a time. The domain needs its host connected, the Cloudflare
   zone or Vercel project that serves it; on Vercel you then add Doku's middleware and deploy, as the domain's next
   step says. For the rest of the stack, read the `stack` skill.
 - Steps with `who: "person"` (signing in, approving, their registrar) are theirs: give them the link. You can't
-  connect an account yourself. When a connected account offers `choices`, ask which, then `connectors_use`.
-- If the business takes no payments online, call `payments_declare` with their reason, on their word; if it runs no
-  ads, `ads_declare`.
-- When they leave the domain or the data sources for later, call `onboarding_skip`; it stays on their project's Home.
+  connect an account yourself. When a connected account offers `choices`, ask which, then `connectors_set`.
+- Record their setup choices with `projects_update`, on their word: `paymentsNotApplicable` (their reason) when the
+  business takes no payments online, `noAds` when it runs no ads, and `domainLater` or `sourcesLater` when they leave
+  one for later (it stays on their project's Home).
 
 None of it blocks other work: offer a landing page, a set of pages, a form or tracking, each with its own skill
-(`skill_list`), or `playbook_search` for other growth work.
+(`skills_list`), or `playbooks_search` for other growth work.
 
 ## Decisions worth keeping
 
-When you make a decision the next agent should know about, save it with `documents_save` and
+When you make a decision the next agent should know about, save it with `documents_set` and
 `kind: "decision"`, with a title and the reason. Say why, not only what.
 
 ## If something refuses

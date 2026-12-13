@@ -20,29 +20,29 @@ your commit in a fresh container, runs every check, and puts it live in your san
 
 ## The tools
 
-| Tool                                            | What it's for                                                       |
-| ----------------------------------------------- | ------------------------------------------------------------------- |
-| `sandbox_open`, `sandbox_status`                | Start the sandbox. Poll `sandbox_status` while it says `starting`   |
-| `sandbox_read`, `sandbox_write`, `sandbox_edit` | Read and change files. Every write returns what it caused           |
-| `dev_errors`, `dev_logs`                        | The checks a write left `pending`, and the dev server's output      |
-| `sandbox_exec`                                  | Run commands: `git` and `bun x doku check`                          |
-| `preview_link`                                  | A one-time link to your Working copy, to look at the page yourself  |
-| `dashboard_link`                                | Show the person your Working copy in the dashboard, with no build   |
-| `publish`, `publish_status`                     | Build a commit, to your sandbox or staged for Production            |
-| `share_link`                                    | A 7-day link to a Snapshot or the Sandbox site, for someone outside |
-| `promote`, `deployments_list`, `rollback`       | Make a staged build live, list builds, go back to an earlier one    |
-| `preview_page`                                  | A page as a visitor gets it, or with a segment or variant forced    |
-| `redirects_list`, `redirects_update`            | Every redirect, and those that start from a host                    |
-| `placements_list`, `placements_change`          | Where each page group is served, and moving one                     |
-| `analytics_query` with `{ kind: "tests" }`      | How each arm of a test is doing                                     |
+| Tool                                               | What it's for                                                       |
+| -------------------------------------------------- | ------------------------------------------------------------------- |
+| `sandbox_set`, `sandbox_get`                       | Start the sandbox. Poll `sandbox_get` while it says `starting`      |
+| `files_get`, `files_set`, `files_update`           | Read and change files. Every write returns what it caused           |
+| `dev_errors_list`, `sandbox.dev_logs_list`         | The checks a write left `pending`, and the dev server's output      |
+| `commands_run`                                     | Run commands: `git` and `bun x doku check`                          |
+| `links_create` (kind preview)                      | A one-time link to your Working copy, to look at the page yourself  |
+| `links_create` (kind dashboard)                    | Show the person your Working copy in the dashboard, with no build   |
+| `builds_publish`, `builds_get`                     | Build a commit, to your sandbox or staged for Production            |
+| `links_create` (kind share)                        | A 7-day link to a Snapshot or the Sandbox site, for someone outside |
+| `builds_promote`, `builds_list`, `builds_rollback` | Make a staged build live, list builds, go back to an earlier one    |
+| `links_create` (kind visitor)                      | A page as a visitor gets it, or with a segment or variant forced    |
+| `stack.redirects_list`, `stack.redirects_update`   | Every redirect, and those that start from a host                    |
+| `stack.placements_list`, `stack.placements_set`    | Where each page group is served, and moving one                     |
+| `analytics_query` with `{ kind: "tests" }`         | How each arm of a test is doing                                     |
 
 ## The workflow
 
 ### 1. Open the sandbox and read the framework's docs
 
-Call `sandbox_open`. It clones the project, restores any unsaved work and starts the dev server on a session
+Call `sandbox_set`. It clones the project, restores any unsaved work and starts the dev server on a session
 branch of its own. The sandbox sleeps after 5 minutes without work, with the work saved; when a tool says it's
-asleep, call `sandbox_open` again. Then read `AGENTS.md` and `node_modules/@doku/site/docs/README.md` with `sandbox_read` (and
+asleep, call `sandbox_set` again. Then read `AGENTS.md` and `node_modules/@doku/site/docs/README.md` with `files_get` (and
 `docs/files.md` before adding a logo, image, font or document), and
 the pages it lists. Those docs match the framework version this site has installed, so they win over anything
 you remember. Look at the pages already there before adding one, and reuse what's in `components/`.
@@ -51,7 +51,7 @@ you remember. Look at the pages already there before adding one, and reuse what'
 
 A page is a folder under `pages/`, and the first folder is its page group: `pages/lp/spring-sale/page.tsx` is the
 route `/spring-sale` in the group `lp`. Its address is where the group is served plus the route: `/lp/spring-sale`
-in your sandbox, and wherever the group is placed in Production (`placements_list`). Put landing pages in an
+in your sandbox, and wherever the group is placed in Production (`stack.placements_list`). Put landing pages in an
 existing group unless the person wants a new place for them.
 
 **Save early, in small steps.** The person watches your sandbox in the Doku dashboard: each clean edit shows there
@@ -59,71 +59,71 @@ within a second, before any build, and nothing shows until your first write. So 
 straight away, its `page.tsx` with the headline and one section and its `config.ts`, then grow it a section, a
 component or the styles at a time. Don't hold styles, components, collections and the page back for one large write.
 
-Write with `sandbox_write`, a few files at once when they belong together. Every write answers with a report for
+Write with `files_set`, a few files at once when they belong together. Every write answers with a report for
 that edit:
 
 - `clean`: the page compiles, type-checks and renders in every declared combination.
 - `errors`: fix what it names, at the line it names.
 - `pending`: a check hasn't finished. **It is not a pass.** A write already waits up to 8 seconds for its checks
-  (`waitMs`); call `dev_errors` with `waitMs` before you move on.
+  (`waitMs`); call `dev_errors_list` with `waitMs` before you move on.
 
-Keep going until the report is `clean`. Use `preview_link` to look at the page yourself, and check it on a narrow
+Keep going until the report is `clean`. Use `links_create` (kind preview) to look at the page yourself, and check it on a narrow
 screen too. It works once and expires in minutes, so never send it to the person.
 
 **Show the person as you go.** Their dashboard shows your sandbox live from the dev server, with no build: call
-`dashboard_link` with `place: "page"` and the page's code (`lp/spring-sale`) and send them the link after the first
+`links_create` (kind dashboard) with `place: "page"` and the page's code (`lp/spring-sale`) and send them the link after the first
 clean version, and again after each change they asked for. If it says your sandbox is asleep, open it first.
 
 ### 3. Check and commit
 
-Run `bun x doku check` with `sandbox_exec`: it is everything a publish would refuse. Then commit with git through
-`sandbox_exec`, with a message that says what the page is for. If `main` has moved (`sandbox_open`,
-`sandbox_status` and `publish` say so, naming what went live), call `sandbox_merge_main` first.
+Run `bun x doku check` with `commands_run`: it is everything a publish would refuse. Then commit with git through
+`commands_run`, with a message that says what the page is for. If `main` has moved (`sandbox_set`,
+`sandbox_get` and `builds_publish` say so, naming what went live), call `sandbox.update` first.
 
 ### 4. A link for someone outside the project
 
 The person working with you already sees the page in their dashboard. When someone without a login should see it,
-such as a client, call `publish` with `environment: "sandbox"`, then `publish_status` with `waitMs: 45000` until
-it's live: it waits for the build, so never sleep between calls (`sandbox_exec` refuses a bare `sleep`). Then call
-`share_link` with the build's `deployment` and the page's address as `path` (`/lp/spring-sale`). It opens that build
+such as a client, call `builds_publish` with `environment: "sandbox"`, then `builds_get` with `waitMs: 45000` until
+it's live: it waits for the build, so never sleep between calls (`commands_run` refuses a bare `sleep`). Then call
+`links_create` (kind share) with the build's `deployment` and the page's address as `path` (`/lp/spring-sale`). It opens that build
 for 7 days, so it stays as it is while you keep working. Ask the person whether it's right before Production.
 
 ### 5. Publish to Production
 
 Only when the person asks for it: every Production build waits for them, so never publish there on your own after a
-sandbox publish. Call `publish` with `environment: "production"` and a `title` the person reads before promoting (at most 60
+sandbox publish. Call `builds_publish` with `environment: "production"` and a `title` the person reads before promoting (at most 60
 characters, plain words, such as "Launch page with a waitlist"; `message` stays the full commit message), then
-`publish_status`. One publish per commit: if a `publish` call times out, it has
-usually started, so call `deployments_list` and give the build a minute to appear before publishing again (a repeat of
+`builds_get`. One publish per commit: if a `builds_publish` call times out, it has
+usually started, so call `builds_list` and give the build a minute to appear before publishing again (a repeat of
 the same commit answers with the build already under way). A newer publish from your branch replaces your build still
 waiting in the queue at once, and your staged one once the newer is staged. A finished build is staged at its own
-review address, which `publish_status` gives. That is the link to send: a build is a durable snapshot, so it never
-changes under the person. `share_link` with the build's `deployment` and the page's `path` opens it for them for 7
+review address, which `builds_get` gives. That is the link to send: a build is a durable snapshot, so it never
+changes under the person. `links_create` (kind share) with the build's `deployment` and the page's `path` opens it for them for 7
 days.
 
 Making it live is the promote gate, and it is the person's: they promote in the Doku dashboard, from Waiting for you.
-Tell them the build waits there, with the link `publish` gives, and which build to promote. Call `promote` only when
-they ask you to and the project lets agents promote; when it doesn't, `publish` says so, and you don't offer to.
+Tell them the build waits there, with the link `builds_publish` gives, and which build to promote. Call `builds_promote` only when
+they ask you to and the project lets agents promote; when it doesn't, `builds_publish` says so, and you don't offer to.
 
 A page group's first promote needs its placement: where the group lives, as `{ group, host, prefix }`, such as
 `{ "group": "lp", "host": "acme.makr.dev", "prefix": "/lp" }`. Use the host the refusal or the response names, and
 ask the person where the group should live if they haven't said. Later promotes keep it.
 
-If a live build is wrong, `rollback` to the one before it, with the same gate. It adds a revert commit, which
+If a live build is wrong, `builds_rollback` to the one before it, with the same gate. It adds a revert commit, which
 moves `main`, so merge `main` before your next publish.
 
 ### When `main` moves
 
 A Production build is like a pull request into `main`: Promote merges it only while it contains `main` as it is
 now. When someone else's build goes live, or Production is rolled back, yours is "Out of date" in Waiting for you
-and can't be promoted; `publish_status` says so, with who promoted what. A Production `publish` from a branch that
+and can't be promoted; `builds_get` says so, with who promoted what. A Production `builds_publish` from a branch that
 doesn't contain `main` is refused before anything builds.
 
-1. Call `sandbox_merge_main`. Clean, it says which builds it brought in: publish again.
+1. Call `sandbox.update`. Clean, it says which builds it brought in: publish again.
 2. Conflicted, the branch is left mid-merge, as git leaves it, and the answer lists each file, both sides of each
    conflict and who made `main`'s side (person, agent, build). Read each file and write it resolved, keeping both
    people's work: `main`'s side is live. Never take a side wholesale (`--ours`, `--theirs`). Then
-   `git add -A && git commit --no-edit` through `sandbox_exec` and publish again.
+   `git add -A && git commit --no-edit` through `commands_run` and publish again.
 3. Tell the person which build to promote (the new one) and that the out-of-date one can be declined.
 
 Your own promoted work is in `main`'s history (a promote is a merge commit), so merging `main` after your own
@@ -154,10 +154,10 @@ framework's `config.md` and `variants.md` show how. There is no routing tool: wh
 a commit.
 
 1. Declare the segment or the test in `config.ts`, with the event that decides it as its `goal`, and branch on it
-   in `page.tsx`. `preview_page` with `variant` or `segment` shows each version as a visitor would.
+   in `page.tsx`. `links_create` (kind visitor) with `variant` or `segment` shows each version as a visitor would.
 2. Start it with `status: "running"`, commit and publish. A change to a `config.ts` that touches only its rules
    (a segment's `when`, a test's `split`, `status`, `goal`, `endsAt`, `stopWhenSignificant`, crawler rules) takes
-   the fast path: live in seconds, in Production still behind `promote`. `publish_status` says when it did, and the
+   the fast path: live in seconds, in Production still behind `builds_promote`. `builds_get` says when it did, and the
    person sees the build marked "Fast path". The fast path compares with the live build, so a rule change
    staged on top of a waiting full build is a full build too. A new segment, a new arm or a title is a full build; keep a rule change
    in its own commit when you want it fast.
@@ -169,7 +169,7 @@ a commit.
 
 A test's `endsAt` and `stopWhenSignificant` are rules the platform evaluates. When one fires, visitors get the
 outcome at once (the winner, or base when `endsAt` passed) while `config.ts` still says the test runs.
-`publish_status` and the tests' answer then say which rule fired, and the person sees the test as "Ended by its
+`builds_get` and the tests' answer then say which rule fired, and the person sees the test as "Ended by its
 rule" beside "Running in config.ts". Set the status it names in `config.ts` and publish, so code says what visitors
 get.
 
@@ -179,13 +179,13 @@ get.
   to `doku/redirects.ts` in the same commit. Removing a page with nothing redirecting from it is refused with the
   line to add.
 - A redirect that starts anywhere else (an old domain, an old site's address, a whole path ending in `/*`) is a
-  setting: `redirects_update`. Given one between our own pages, it refuses with the line for `doku/redirects.ts`.
-- `redirects_list` shows both kinds together, each marked code or setting.
-- Moving a page group is `placements_change`; the old address keeps redirecting unless the person says otherwise.
+  setting: `stack.redirects_update`. Given one between our own pages, it refuses with the line for `doku/redirects.ts`.
+- `stack.redirects_list` shows both kinds together, each marked code or setting.
+- Moving a page group is `stack.placements_set`; the old address keeps redirecting unless the person says otherwise.
 - In Production, redirects from a host and placement changes follow the project's "Agents can change where the site
   is served", off by default. Where it's off, your change is recorded as a proposal (the tool answers "Proposed, not
   applied"), so give a `why`: tell the person, who applies or dismisses it in one click under "Where the site is
-  served" in Waiting for you. `placements_list` says which way it goes for you. In your sandbox they apply at once.
+  served" in Waiting for you. `stack.placements_list` says which way it goes for you. In your sandbox they apply at once.
 - An old domain's redirects answer only once that domain is attached to the project, so ask the person to attach
   it in Settings first.
 
@@ -196,6 +196,6 @@ get.
   logos.
 - Links to the site's own pages use `Link` with the page's code path, never `<a href="/...">`.
 - Interactive parts go in a file that starts with `"use client"`. Everything else renders on the server.
-- Save a decision with `documents_save` and `kind: "decision"` when you choose something the next agent should
+- Save a decision with `documents_set` and `kind: "decision"` when you choose something the next agent should
   know, such as why a page lives where it does.
 - Every refusal has a `fix`. Do what it says.
