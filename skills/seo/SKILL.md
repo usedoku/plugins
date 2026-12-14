@@ -44,9 +44,9 @@ live, and `stack_get` says how Google read each. `search_console.submit_sitemap`
 at the address the person names or their robots.txt lists. For many pages, the daily index checks already answer
 through `analytics_sql_run`; `search_console.inspect_url` is for one page now, such as one just published.
 
-**The audit:** `audit_findings_list` reads the latest weekly crawl, grouped by rule or page. `audit.run` checks one
-page now or starts a crawl, within the plan's weekly pages. On the Free plan the hosted audit is off; the answer names
-the free local tool that runs the same rules.
+**The audit:** `audit_findings_list` reads the latest weekly crawl, grouped by rule or page. The audit's `run`
+operation checks one page now or starts a crawl, within the plan's weekly pages. On the Free plan the hosted audit is
+off; the answer names the free local tool that runs the same rules.
 
 ## Who decides
 

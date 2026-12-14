@@ -2,6 +2,10 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.3
+
+- The `seo` skill names the audit's run operation in words, so no skill text reads as a web address.
+
 ## 3.0.2
 
 - The plugin's server address matches Doku's connector in the Claude directory exactly.
