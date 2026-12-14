@@ -61,9 +61,9 @@ and previews it without applying anything: use it when the person wants to see a
   on only when the links carry a paid `utm_medium` (cpc, ppc, paid) and a `utm_campaign` equal to the campaign's name
   on the platform; spend with no matching visit shows as Unmatched. Doku reads `gclid` and `fbclid` on its own, so the
   tags are only for this attribution and other tools.
-- **Conversions to Google Ads.** Doku sends each conversion bound for Google to an upload conversion action of its
-  name in every attached account, and never creates or changes one itself: you create it with
-  `google_ads.conversion_action_create`, or pin an existing action in the conversion's code. Doku binds conversions
+- **Conversions to Google Ads.** Doku sends each conversion bound for Google to a Website conversion action of its
+  name in every attached account, never an upload action, and never creates or changes one itself: you create it with
+  `google_ads.conversion_action_create` (source webpage), or pin an existing Website action in the conversion's code. Doku binds conversions
   to actions at each promote and each sync, and the Inbox lists what one still needs, so a conversion added in code
   counts on Google only once its action exists and the next promote or sync has bound it.
 - **Conversions to Meta.** Doku sends them from its server to the dataset of the Pixel the site's config names,

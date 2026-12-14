@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.4
+
+- The `ppc` skill says conversions go to a Google Ads Website conversion action, never an upload action, so your agent
+  creates the kind Doku sends to.
+
 ## 3.0.3
 
 - The `seo` skill names the audit's run operation in words, so no skill text reads as a web address.
