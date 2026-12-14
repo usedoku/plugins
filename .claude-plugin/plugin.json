@@ -1,7 +1,7 @@
 {
   "name": "doku",
   "displayName": "Doku",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "Run SEO, AEO and PPC from your agent, on the site and stack you already have.",
   "author": {
     "name": "Doku",
@@ -10,6 +10,7 @@
   "homepage": "https://usedoku.com",
   "repository": "https://github.com/usedoku/plugins",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://usedoku.com/legal/privacy",
   "documentationUrl": "https://github.com/usedoku/plugins#readme",
   "supportUrl": "https://github.com/usedoku/plugins#support",

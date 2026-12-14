@@ -2,6 +2,10 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.5
+
+- The manifest names the plugin's icon, so Anthropic's directory shows Doku's icon on the listing.
+
 ## 3.0.4
 
 - The `ppc` skill says conversions go to a Google Ads Website conversion action, never an upload action, so your agent
