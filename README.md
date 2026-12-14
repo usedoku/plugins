@@ -40,8 +40,7 @@ Add Doku as a custom connector: in Customize → Connectors, choose Add, then Ad
 
 ### Any MCP client
 
-Add `https://mcp.usedoku.com` as a remote MCP server (streamable HTTP). Doku's tools tell your agent where to read
-the skills, through `skills_list` and `skills_get`.
+Add `https://mcp.usedoku.com` as a remote MCP server (streamable HTTP).
 
 ## Sign in
 
@@ -65,9 +64,6 @@ Then ask your agent to set up your Doku project, or to build a landing page.
 | `skills/seo`        | Tracked keywords, keyword research, Search Console, indexing and the audit      |
 | `skills/aeo`        | Tracked prompts, AI answers and citations, and the AI crawlers reading the site |
 | `skills/ppc`        | Google Ads and Meta Ads changes, approvals and conversions sent to them         |
-
-Growth playbooks, the knowledge for one SEO, AEO or PPC job, come through the MCP connection: `playbooks_search`
-finds one and `playbooks_get` reads it, so a new playbook reaches your agent without a plugin update.
 
 `CHANGELOG.md` says what each version changed.
 

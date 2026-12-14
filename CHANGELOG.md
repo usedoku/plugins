@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.2
+
+- The plugin's server address matches Doku's connector in the Claude directory exactly.
+- The README no longer describes growth playbooks and skills being read through Doku's tools.
+
 ## 3.0.1
 
 - The `onboarding` skill no longer tells your agent to put the server's answers ahead of the skill, or to look up

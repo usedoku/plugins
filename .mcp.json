@@ -2,7 +2,7 @@
   "mcpServers": {
     "doku": {
       "type": "http",
-      "url": "https://mcp.usedoku.com"
+      "url": "https://mcp.usedoku.com/"
     }
   }
 }
