@@ -1,114 +1,82 @@
 ---
 name: onboarding
-description: Set up a Doku project. Use when a project isn't set up yet, when Doku says setup is unfinished, or when a person asks to get started with Doku.
+description: Sets up a Doku project and what Doku knows about the product - connecting to Doku, the project for a domain, its marketing document, market, competitors, first tracked prompts and the person's setup choices. Use when someone wants to get started with Doku, add or set up a project, when Doku says setup is unfinished, or when the product, audience, market or competitors change. Not for the domain, hosting, crawlers or data sources (stack), or for building pages (site).
 ---
 
 # Set up a Doku project
 
-Doku is the growth machine for SEO, AEO and PPC. You run it, with the tools on the Doku MCP server.
-Setup teaches Doku what the product is, so every later job starts from the same facts.
+Setup teaches Doku what the product is, so every later job, yours or another agent's, starts from the same facts.
 
-The person may be watching their progress in the Doku dashboard. Every save shows up there, so save
-as you go. Don't wait until the end. The dashboard shows what you build and what's live; people
-review and approve there (Waiting for you), and you make the changes.
+- **The workspace** is the one this connection reaches, picked when the person signed in. Owners' and editors'
+  agents finish setup; a member's agent only reads.
+- **A project** is one domain. Its details live in Doku's data, the same for the sandbox and Production: the
+  marketing document, the market (the home market Doku researches), the competitors and the brand's other names.
+  Setup is finished once Product, Audience, the market and the competitors are in; Doku's other tools wait until then.
+- **Setup choices** live in Doku's data too, each on the person's word: try a sandbox first, payments or ads that
+  don't apply, the domain or the data sources left for later.
+- **Measurement settings and the pages' languages** live in the site's code (currency, time zone, locales), changed in
+  the sandbox like any code (the `site` skill).
+- **The status**, Setting up, Sandbox or Ready, says what the project can do now. Every project answer says what it
+  means; repeat it rather than your own reading.
 
 ## Connect first
 
-If you don't have the Doku tools yet, add Doku's MCP server, or ask the person to. They sign in once,
-in their browser, and pick the workspace. Someone new to Doku names their workspace first, then approves
-you; the project is yours to create next.
+If you don't have the Doku tools yet, add Doku's MCP server, or ask the person to. They sign in once, in their browser,
+and pick the workspace. Someone new to Doku names their workspace first, then approves you; the project is yours to
+create next.
 
-If your client can't open that sign-in, sign in with a device code: the `device_authorization_endpoint`
-in the OAuth metadata of Doku's authorization server, with the client ID `doku-agent`, the scopes `openid
-profile email offline_access`, the MCP server's address as the resource, and `agent` set to your client's
-short name (such as `claude-code`, `codex` or `cursor`). Then give the person the link it returns. With `agent`, the page
-where they approve you shows your name and logo; without it, only "the Doku agent".
+If your client can't open that sign-in, sign in with a device code: the `device_authorization_endpoint` in the OAuth
+metadata of Doku's authorization server, with the client ID `doku-agent`, the scopes `openid profile email
+offline_access`, the MCP server's address as the resource, and `agent` set to your client's short name (such as
+`claude-code`, `codex` or `cursor`). Then give the person the link it returns. With `agent`, the page where they
+approve you shows your name and logo; without it, only "the Doku agent".
 
-## The rules
+## How the work goes
 
-- Call `projects_list` first. It says each project's status and its next step.
-- Every response says what to do next, or when to stop for a person. Follow it. Don't guess.
-- Read the repository and the website first, and ask the person only for what you can't find.
-- Tools other than these refuse until setup is finished, with `setup_unfinished`.
+1. **Find or create the project.** `projects_list`; match the repository's domain, and ask when you can't tell which
+   project it is. With none, `projects_create` with the domain from the repository, or ask the person for it.
+2. **Read before you ask.** Read the repository and the live site first; ask the person only for what neither says.
+   Save each detail as soon as you have it: the person may be watching their setup fill in on Doku's dashboard.
+3. **The marketing document.** `documents_get`, write what you found under its headings as they are, then
+   `documents_set` (kind marketing) with the revision you read. Product and Audience must have content; Positioning,
+   Voice, Objections and Customer language get what the site's own copy, docs and reviews support.
+4. **The market.** `projects_update` with the market and the revision. Then read `tracking_get`'s measuring: when the
+   market sells in another currency, or the person works in another time zone, propose the change, and on their yes
+   make it in the site's code.
+5. **The competitors.** `competitors_set` with each one's name, domains and what you know (why the product wins,
+   pricing, weak spots) in notes; with none, an empty list. The brand's other names go in `projects_update`'s
+   aliases. Later, `competitors.suggest` offers ones Doku saw in AI answers and rankings.
+6. **A starter list of prompts.** Once the brand, market and competitors are saved, draft the questions people ask AI
+   assistants when they look for what the product does, try a few with `prompts.check`, and propose the list with a
+   line on why each. This step never blocks setup.
+7. **The offers.** With the details in, `projects_list` or `projects_get` points to `stack_check`, the setup view.
+   Tell the person in a line each what the domain and the data sources give, and ask whether to set them up now; the
+   `stack` skill sets them up. Record what they choose with `projects_update`.
+8. **Then the work.** Offer what fits: a page (`site`), a set of pages (`page-sets`), a form (`forms`), measurement
+   (`analytics`), or a growth job through `playbooks_search`.
 
-## The steps
+## Who decides
 
-### 1. Find or create the project
+- **Setup choices are the person's.** Record sandbox, paymentsNotApplicable (with their reason), noAds, domainLater
+  and sourcesLater only on their words: each changes what Doku waits for and what their Home shows, so a guess hides
+  a gap they meant to close.
+- **Accounts are the person's.** They connect each one themselves, from the link a tool gives; you can't sign in for
+  them. `connectors_set` only picks what they named.
+- **Tracked prompts take plan slots.** Track only the prompts the person approved. With no slots left, say what
+  tracking would show and go on.
+- **A change to currency or time zone** waits for their yes: it changes how every number is counted from then on.
 
-Call `projects_list`. If the project is there, use it. Match the repository's domain, and if you
-can't tell which project this is, ask.
+## What things mean
 
-If there's no project, call `projects_create` with the domain from the repository, or ask the person
-for it. Creating one seeds its marketing document.
+- **An empty section is an honest answer.** Leave a marketing section empty and say so rather than fill it: every
+  page and answer later written from the document repeats what it claims.
+- **Left for later isn't done.** The domain or the data sources left for later stay on the project's Home, and
+  promoting to Production still waits for them, sandbox or not.
+- **The marketing document is for facts about the product.** A choice you made that the next agent needs, with why,
+  is a decision (`documents_set`, kind decision).
 
-### 2. Fill in the marketing document
+## Rules
 
-Call `documents_get` with the project's slug. Then write what you found into the document's
-headings and call `documents_set` with `kind: "marketing"` and the `revision` you read. Keep the
-headings as they are.
-
-| Heading             | What goes there                                           |
-| ------------------- | --------------------------------------------------------- |
-| `Product`           | What it is and what it does, in plain words. Required     |
-| `Audience`          | Who buys it and what they're trying to get done. Required |
-| `Positioning`       | Why someone picks this over the alternatives              |
-| `Voice`             | How the brand sounds, with an example or two              |
-| `Objections`        | What stops people from buying, and the honest answer      |
-| `Customer language` | Words customers use, quoted exactly where you can         |
-
-Write from the site's own copy and docs. Don't invent claims. If a section has nothing
-behind it, leave it empty and say so; only `Product` and `Audience` must have content.
-
-### 3. Set the market
-
-Call `projects_update` with `market`, a language and a country such as `en-US`, and the `revision` from
-`projects_list`. It's the home market Doku researches. The pages' languages are `locales` in `doku.config.ts`.
-
-Then check how the project measures: `tracking_get`'s `measuring` says its currency (USD by default) and time
-zone (UTC by default). If the market's currency differs (`tr-TR` sells in TRY, `de-DE` in EUR) or the person's zone
-does, propose them, and on their yes write `currency` and `timeZone` into `doku.config.ts` in the sandbox, as
-literals. The person's zone is in the prompt Analytics' settings drawer gives them, or ask.
-
-### 4. Save the competitors
-
-Call `competitors_set` with each competitor's name and domains, and aliases, products and notes
-where you have them. Notes hold what you know: why this product wins, pricing, weak spots.
-
-If there really are none, call `competitors_set` with an empty list. That counts as an answer.
-
-### 5. Propose a starter list of prompts
-
-Once brand, market and competitors are saved, draft the questions people ask AI assistants when they look for what
-the product does. Read `prompts_track` with nothing first, try a few drafts with `prompts.check`, then propose the list
-to the person with a line on why each. Track nothing until they approve it; then add what they approved. If there are
-no slots, say what tracking would show and go on. This step never blocks setup.
-
-### 6. Finish setup, or test on a sandbox
-
-Once the details are in, the project is Setting up: pages, collections and forms work on the sandbox, and promoting to
-Production waits for the domain and the data sources. Call `stack_check`: it's the setup view, with the status, what
-it means, and every layer's state, ways and next step. Follow it rather than this skill where they differ.
-
-- Tell the person in a line each what the domain and the data sources give, and ask whether to set them up now.
-  If they'd rather try Doku first, call `projects_update` with `sandbox: true` on their word, never on your own.
-- Set up what they agree to, one layer's `next` at a time. The domain needs its host connected, the Cloudflare
-  zone or Vercel project that serves it; on Vercel you then add Doku's middleware and deploy, as the domain's next
-  step says. For the rest of the stack, read the `stack` skill.
-- Steps with `who: "person"` (signing in, approving, their registrar) are theirs: give them the link. You can't
-  connect an account yourself. When a connected account offers `choices`, ask which, then `connectors_set`.
-- Record their setup choices with `projects_update`, on their word: `paymentsNotApplicable` (their reason) when the
-  business takes no payments online, `noAds` when it runs no ads, and `domainLater` or `sourcesLater` when they leave
-  one for later (it stays on their project's Home).
-
-None of it blocks other work: offer a landing page, a set of pages, a form or tracking, each with its own skill
-(`skills_list`), or `playbooks_search` for other growth work.
-
-## Decisions worth keeping
-
-When you make a decision the next agent should know about, save it with `documents_set` and
-`kind: "decision"`, with a title and the reason. Say why, not only what.
-
-## If something refuses
-
-Every refusal has a `fix`. Do what it says. If you lack permission, tell the person who can act:
-an owner or editor can finish setup, and members can only read.
+- Write from the site's own copy and docs; never invent a claim, a number or a customer quote: Doku's pages and
+  answers would repeat it as the brand's own.
+- Follow each answer's next step rather than this skill where they differ: the answers know the project's state.

@@ -2,6 +2,19 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.0
+
+The skills were rewritten from scratch, one per area of Doku, each saying how that area works across its tools.
+
+- Nine skills: `onboarding`, `stack`, `site`, `page-sets`, `forms`, `analytics`, `seo`, `aeo` and `ppc`.
+- `site` replaces `landing-page`: every change to the site's code, from the sandbox to Production, with pages, tests,
+  redirects and where pages are served. `analytics` replaces `tracking`: reading numbers, what to work on, and
+  events, conversions, funnels and dashboards.
+- `seo`, `aeo` and `ppc` are new: tracked keywords and research; tracked prompts and AI answers; Google Ads and Meta
+  Ads changes, approvals and conversions sent to them.
+- Each description says what the skill is for and what it isn't, so your agent loads the right one. Facts about one
+  tool now come in that tool's answers instead.
+
 ## 2.0.1
 
 - The skills point to Doku's tools for commands and addresses instead of spelling them out. What they teach is

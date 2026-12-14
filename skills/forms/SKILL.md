@@ -1,84 +1,67 @@
 ---
 name: forms
-description: Add a form to a Doku page and work with what it collects, as data. Use when a person wants a signup, lead, contact or application form, asks about submissions or where they go, wants a failed delivery sent again, or has a privacy request to delete someone's data.
+description: How Doku's forms work, declared in the site's code, every submission kept as typed data and sent on to destinations, with spam and bot checks built in. Use when a person wants a signup, lead, contact or application form, asks about submissions or where they go, wants a failed delivery sent again, a destination paused, a derived field worked out again, or someone's data deleted. Not for the page around the form (site) or counting conversions (analytics).
 ---
 
-# Forms as data
+# Forms
 
-A form is declared in the site's code and rendered on a page. Every submission is kept as typed data: you read it,
-filter it and search it with the tools, and its destinations send it on, such as to a webhook. Spam checks and the
-invisible bot check come with every form.
+A form is code; what it collects is data.
 
-## Before you start
+- **The form is code**: its fields, its derived fields (worked out from the answers, such as a score) and its
+  destinations. It changes the way the `site` skill says. A form file isn't a page's config, so every change to it is
+  a full build, never the fast path.
+- **A destination names a connection** the person made in Doku's Settings. The secret stays there, out of the code,
+  which anyone with the repository can read.
+- **Submissions are data, per environment**, kept as typed rows with every delivery attempt. Everything submitted in
+  a sandbox is a test and still reaches the sandbox's destinations. Spam is kept apart and never delivered.
+- **A destination's pause** is a hold set per environment, not a change to the form.
+- **A stored submission is also a `form_submit` event**, so a form can be a test's goal or a funnel's step (the
+  `analytics` skill).
 
-- Call `projects_list`, then `documents_get` for the marketing document. A project that isn't set up refuses with
-  `setup_unfinished`: read the `onboarding` skill first.
-- Ask what the form is for, what each answer is used for, and where submissions should go. Ask only for what will
-  be used.
-- Pages are built the way the `landing-page` skill says. Read it if you haven't.
+## How the work goes
 
-## The tools
+**Adding a form.**
 
-| Tool                                                      | What it's for                                                   |
-| --------------------------------------------------------- | --------------------------------------------------------------- |
-| `forms_list`                                              | The forms the live code declares, their totals and destinations |
-| `submissions_list`, `submissions_get`                     | Read submissions, filtered and searched, with their deliveries  |
-| `forms.submissions_resend`, `forms.submissions_recompute` | Send failed deliveries again, or work derived fields out again  |
-| `forms.destinations_pause`, `forms.destinations_resume`   | Hold a destination's deliveries, and let them go                |
-| `forms.destinations_test`                                 | Send a made-up submission through one destination for real      |
-| `forms.submissions_delete`, `forms.fields_data_delete`    | Delete for good: submissions, or one removed field's values     |
+1. Ask what the form is for, what each answer is used for, and where submissions should go.
+2. If a destination needs a connection that isn't there, ask the person to make it in Settings.
+3. In your sandbox, declare the form from the framework's docs on forms and render it on its page. Then the `site`
+   skill's workflow: write reports, the site check, commit.
+4. Try it yourself in your sandbox: send one submission as the forms doc shows, read it with `submissions_get`, and
+   send a made-up one through each destination with `forms.destinations_test`.
+5. Production when the person asks, like any page change.
 
-Without an `environment` they work on your sandbox. In Production anyone on the project can read; an owner's or
-editor's agent may recompute, and writes anything else only where the project lets agents promote.
+**Looking after it.**
 
-## Adding a form
+- **Failed deliveries**: `forms_list` shows waiting work; `submissions_list` on the delivery state finds the failed
+  ones and `submissions_get` shows each attempt. Fix the cause, then `forms.submissions_resend`.
+- **A misbehaving destination**: `forms.destinations_pause` holds its deliveries, losing none;
+  `forms.destinations_resume` sends them in order. Stopping one for good is a code change.
+- **A derived field that changed**: `forms.submissions_recompute` as a dry run first, show the person the sample
+  before and after, then apply it. A new derived field fills in for older submissions by itself once live.
+- **A privacy request**: confirm with the person, then `forms.submissions_delete` with the person's email.
 
-1. In the sandbox, read `node_modules/@doku/site/docs/forms.md`, which matches the framework version in use.
-2. Declare the form in `doku/forms/<name>.ts`, with its fields, any computed or derived fields, and its
-   destinations. A destination names a connection a person made in Doku's Settings. If the one it needs isn't
-   there, ask the person to make it; never put a secret or a URL with a key in the code.
-3. Render it on a page with `Form`, write until the report is `clean`, run Doku's site check, commit and publish to
-   your sandbox.
-4. Send a submission yourself: in your sandbox a plain POST to the form, with no bot check, is stored as a
-   test (`_test: true`); the framework's forms doc shows the request. A `403` for the bot check means the request carried
-   a `cf-turnstile-response` or went to Production: in your sandbox send none. Read it with `submissions_get`, and
-   try each destination with `forms.destinations_test`.
-5. When the person asks, publish to Production: the build waits for them to promote it in Doku, from Waiting for
-   you, and you tell them which build. Call `builds_promote` only when they ask you to and the project lets agents
-   promote. Follow a build with `builds_get` and `waitMs`, never by
-   sleeping between calls. If `builds_publish` times out it has usually started: check `builds_list` before publishing
-   again.
+## Who decides
 
-## Looking after submissions
+- **In Production** anyone on the project reads. Writes need an owner's or editor's agent, and the answer says when
+  the project leaves one to the person instead.
+- **Deleting for good** (`forms.submissions_delete`, `forms.fields_data_delete`) waits for the person's yes: there is
+  no undo, and it's recorded in the audit log.
+- **Applying a recompute** waits until the person has seen the dry run: a derived field may call an outside service
+  for every submission.
+- **Connections** are the person's to make, in Settings.
 
-- **Deliveries that failed.** `forms_list` shows waiting work. `submissions_list` filtered on `_delivery` finds the
-  failed ones and `submissions_get` shows each attempt; once the cause is fixed, `forms.submissions_resend` sends them.
-  What was delivered stays delivered.
-- **A destination that's misbehaving.** `forms.destinations_pause` holds its deliveries, losing none, and says why.
-  `forms.destinations_resume` lets them go in order. That's a hold on deliveries, not a change to the form.
-- **Stopping a destination for good** is code: remove it from the form's `destinations`, or narrow it with `when`,
-  commit and publish. A form file isn't `config.ts`, so it's a full build, not the fast path.
-- **A new derived field** is worked out for older submissions by itself once its build goes live.
-- **A derived field that changed.** `forms.submissions_recompute` works it out again for every kept submission, or a range
-  of dates. Run it with `dryRun: true` first and show the person the sample before and after, then apply it. Nothing
-  is sent again.
-- **Spam** is left out of `submissions_list` unless you ask for it.
+## What things mean
 
-## Privacy
-
-- Asked what people wrote, or for their names and emails, say the contents stay private and give what's allowed: how
-  many submissions came, by day and by form. `analytics_query` with `{ "event": "form_submit:<form>", "count": "times" }`
-  and `interval: "day"` counts one form's; `form_submit` alone counts every form's. `analytics_sources_list` lists the forms
-  that have submissions. Give the count even when the form isn't declared in the live code any more.
-- Private fields come masked from every tool. Don't try to work around it.
-- A person asking for their data to be deleted: `forms.submissions_delete` with their `email` deletes every submission
-  holding it, for good, and records it in the audit log. Confirm with the person before you call it. Doku doesn't
-  delete what it already delivered: pass on where the `copies` it names are.
-- When a field is removed from the code, `forms.fields_data_delete` drops its stored values for good. Ask first.
+- **`forms_list` shows only forms the live code declares.** A form removed from the code still has its submissions
+  counted in Analytics (`form_submit:<form>`), so give the count when asked, even then.
+- **Delivered stays delivered.** A resend sends only what didn't go out; a delete doesn't reach copies already
+  delivered: pass on where the answer says they are, for the person to remove there.
+- **Private fields come masked** from every tool. That is the person's privacy setting, not a fault to work around.
+- **A pause is not a stop.** Deliveries wait while paused and all go out on resume.
 
 ## Rules
 
-- Collect only what's used, and say on the form what happens with it.
-- A stored submission is a `form_submit` event, so a form can be a test's goal. The `tracking` skill covers
-  goals and funnels.
-- Every refusal has a `fix`. Do what it says.
+- Collect only what will be used, and say on the form what happens with it: every field is personal data the
+  person must answer for.
+- Keep secrets in Settings connections, never in the form's code, which anyone with the repository can read.
+- Delete for good only after the person confirms, and tell them where delivered copies remain.

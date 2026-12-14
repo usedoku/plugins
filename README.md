@@ -53,15 +53,18 @@ Then ask your agent to set up your Doku project, or to build a landing page.
 
 ## What's inside
 
-| Part                  | What it does                                                                   |
-| --------------------- | ------------------------------------------------------------------------------ |
-| MCP server            | Doku's MCP server. Signing in is OAuth                                         |
-| `skills/onboarding`   | Set up a project: the marketing document, the market and the competitors       |
-| `skills/stack`        | Pages on the domain and crawler counts, through Cloudflare, Vercel or by hand  |
-| `skills/landing-page` | Build, preview and publish a landing page, and A/B test it                     |
-| `skills/page-sets`    | Programmatic page sets: pages made from a collection's items, with search      |
-| `skills/forms`        | Forms as data: submissions, where they go, and privacy requests                |
-| `skills/tracking`     | Campaign tracking and conversions: events, funnels and the numbers that matter |
+| Part                | What it does                                                                    |
+| ------------------- | ------------------------------------------------------------------------------- |
+| MCP server          | Doku's MCP server. Signing in is OAuth                                          |
+| `skills/onboarding` | Set up a project: the marketing document, the market and the competitors        |
+| `skills/stack`      | The domain and how pages reach it, AI crawler counts and data sources           |
+| `skills/site`       | Change the site's code from the sandbox to Production: pages, tests, redirects  |
+| `skills/page-sets`  | Programmatic page sets: pages made from a collection's items, with search       |
+| `skills/forms`      | Forms as data: submissions, where they go, and privacy requests                 |
+| `skills/analytics`  | Numbers and what they mean, what to work on, events, funnels and dashboards     |
+| `skills/seo`        | Tracked keywords, keyword research, Search Console, indexing and the audit      |
+| `skills/aeo`        | Tracked prompts, AI answers and citations, and the AI crawlers reading the site |
+| `skills/ppc`        | Google Ads and Meta Ads changes, approvals and conversions sent to them         |
 
 Growth playbooks, the knowledge for one SEO, AEO or PPC job, come through the MCP connection: `playbooks_search`
 finds one and `playbooks_get` reads it, so a new playbook reaches your agent without a plugin update.
