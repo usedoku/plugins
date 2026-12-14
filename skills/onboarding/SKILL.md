@@ -53,7 +53,7 @@ approve you shows your name and logo; without it, only "the Doku agent".
    Tell the person in a line each what the domain and the data sources give, and ask whether to set them up now; the
    `stack` skill sets them up. Record what they choose with `projects_update`.
 8. **Then the work.** Offer what fits: a page (`site`), a set of pages (`page-sets`), a form (`forms`), measurement
-   (`analytics`), or a growth job through `playbooks_search`.
+   (`analytics`), or a growth job.
 
 ## Who decides
 
@@ -79,4 +79,3 @@ approve you shows your name and logo; without it, only "the Doku agent".
 
 - Write from the site's own copy and docs; never invent a claim, a number or a customer quote: Doku's pages and
   answers would repeat it as the brand's own.
-- Follow each answer's next step rather than this skill where they differ: the answers know the project's state.

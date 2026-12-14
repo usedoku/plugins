@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.1
+
+- The `onboarding` skill no longer tells your agent to put the server's answers ahead of the skill, or to look up
+  playbooks on the server. The skills are the plugin's whole instructions.
+
 ## 3.0.0
 
 The skills were rewritten from scratch, one per area of Doku, each saying how that area works across its tools.
