@@ -63,7 +63,7 @@ Then ask your agent to set up your Doku project, or to build a landing page.
 | `skills/analytics`  | Numbers and what they mean, what to work on, events, funnels and dashboards     |
 | `skills/seo`        | Tracked keywords, keyword research, Search Console, indexing and the audit      |
 | `skills/aeo`        | Tracked prompts, AI answers and citations, and the AI crawlers reading the site |
-| `skills/ppc`        | Google Ads and Meta Ads changes, approvals and conversions sent to them         |
+| `skills/ppc`        | Google, Meta and TikTok Ads changes, approvals and conversions sent to them     |
 
 `CHANGELOG.md` says what each version changed.
 

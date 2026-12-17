@@ -2,6 +2,15 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.6
+
+- The `ppc` skill says qualified and closed leads go to an Import-from-clicks conversion action, which Doku now sends
+  to, since Google refuses their categories on a Website action.
+- The `ppc` and `stack` skills cover TikTok Ads beside Google Ads and Meta Ads: its connection, its pixel's test events
+  from a sandbox, `ttclid`, and its reports through the catalogue.
+- The `forms` skill says a destination names a slot of `doku.config.ts`'s `connections`, that a derived field reads
+  through a slot the same way (reads only), and that Promote waits for an account to fill each slot the build uses.
+
 ## 3.0.5
 
 - The manifest names the plugin's icon, so Anthropic's directory shows Doku's icon on the listing.

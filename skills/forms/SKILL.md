@@ -10,8 +10,9 @@ A form is code; what it collects is data.
 - **The form is code**: its fields, its derived fields (worked out from the answers, such as a score) and its
   destinations. It changes the way the `site` skill says. A form file isn't a page's config, so every change to it is
   a full build, never the fast path.
-- **A destination names a connection** the person made in Doku's Settings. The secret stays there, out of the code,
-  which anyone with the repository can read.
+- **A destination names a slot** of `doku.config.ts`'s `connections`; the person attaches an account to it in
+  Settings › Connectors. The secret stays there, out of the code, which anyone with the repository can read. A derived
+  field reads through a slot the same way, reads only.
 - **Submissions are data, per environment**, kept as typed rows with every delivery attempt. Everything submitted in
   a sandbox is a test and still reaches the sandbox's destinations. Spam is kept apart and never delivered.
 - **A destination's pause** is a hold set per environment, not a change to the form.
@@ -23,7 +24,9 @@ A form is code; what it collects is data.
 **Adding a form.**
 
 1. Ask what the form is for, what each answer is used for, and where submissions should go.
-2. If a destination needs a connection that isn't there, ask the person to make it in Settings.
+2. If a destination needs a slot no account fills, ask the person to attach one in Settings › Connectors; Promote waits
+   for it. Code in every sandbox and in Production can read any sheet that account opens: ask for one that holds only
+   the sheets the site should read.
 3. In your sandbox, declare the form from the framework's docs on forms and render it on its page. Then the `site`
    skill's workflow: write reports, the site check, commit.
 4. Try it yourself in your sandbox: send one submission as the forms doc shows, read it with `submissions_get`, and

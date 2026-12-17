@@ -8,8 +8,8 @@ description: Connects Doku to a project's own site and accounts - the domain thr
 Doku plugs into the site and accounts the person already has. What there is:
 
 - **Connections**, in Doku's data: the Cloudflare zone or Vercel project that serves the domain, and the data sources
-  (Search Console, Google Analytics, Stripe or Polar, Google Ads and Meta Ads). The person connects each account in
-  Doku; a project uses one of each, picked from its domain.
+  (Search Console, Google Analytics, Stripe or Polar, Google Ads, Meta Ads and TikTok Ads). The person connects each
+  account in Doku; a project uses one of each, picked from its domain.
 - **Six layers**, each with its ways, its state and who takes its next step: the domain, Search Console, web
   analytics, crawler analytics, ads and payments. `stack_check` is the setup view of all six; `stack_get` is the
   domain's full view, for planning pages and crawlers.
