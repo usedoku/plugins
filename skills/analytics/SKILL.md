@@ -11,7 +11,7 @@ through one catalog. The area holds three kinds of things:
 - **Code**, in the project's sandbox, reaching Production only by publish and promote (the `site` skill): declared
   events, metric files (a goal is a field on one), funnels, dashboards, insights, and the site config's currency, time
   zone, conversion consent and outside tags. Doku's file tools reach it; a local folder isn't the project.
-- **Settings**, live at once: the project's own hosts, connected sources, and track keys a person makes in Doku.
+- **Settings**, live at once: the project's own hosts, connected sources, and project keys.
 - **Data**: the events Doku records, the days Search Console, GA4, ad platforms and payment providers synced, tracked
   AI answers, change notes, insight results, Inbox items and share links.
 
@@ -52,7 +52,7 @@ Doku the person tells you about (a launch, a price change) goes to `changes_crea
 
 **The customer's own site and server.** Links from Doku's pages to the project's own hosts carry the visit's ref, so a
 conversion there is credited to the page and version it came from. A site without GA4 measures with the Doku tag,
-the exact line `tracking_get` gives. The customer's server sends conversions with a track key, or an owner's or
+the exact line `tracking_get` gives. The customer's server sends conversions with a project key (`events:write`), or an owner's or
 editor's agent records one with `analytics.events_create`. Either way the event is declared in Production first.
 
 ## Who decides
@@ -62,7 +62,8 @@ editor's agent records one with `analytics.events_create`. Either way the event 
 - The project's own hosts change Production at once (`analytics.tracking_hosts_set`): only on the person's yes.
 - Currency, time zone, conversion consent, a consent banner and what an outside tag waits for are the person's:
   consent is a legal choice, and a new currency re-reads every amount.
-- A person connects sources and makes track keys in Doku. Never ask for a key in chat: it's a secret.
+- A person connects sources in Doku. `stack.keys_create` makes a sandbox key you see, or has a Production key placed
+  unseen once the person approves; never ask for a key in chat: it's a secret.
 - A share link publishes Production's data to anyone with the address: only when the person asks.
 
 ## What things mean

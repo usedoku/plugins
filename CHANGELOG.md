@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.7
+
+- The `analytics` skill says your agent makes project keys with `stack.keys_create`: a sandbox key it sees, or a
+  Production key Doku places in the site's environment once the person approves, never shown.
+
 ## 3.0.6
 
 - The `ppc` skill says qualified and closed leads go to an Import-from-clicks conversion action, which Doku now sends

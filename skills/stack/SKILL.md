@@ -72,5 +72,5 @@ Doku plugs into the site and accounts the person already has. What there is:
 ## Rules
 
 - Never ask for a secret in the chat, and never write one into a file, a commit or a message: whoever reads them could
-  write to the project. Doku writes its own keys where they belong once the person approves; a track key the person
+  write to the project. Doku writes its own keys where they belong once the person approves; a key the person
   makes goes into their site's environment, and the proxy secret only into the rewrite that sends it.
