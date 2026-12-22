@@ -7,7 +7,9 @@ description: Sets up a Doku project and what Doku knows about the product - conn
 
 Setup teaches Doku what the product is, so every later job, yours or another agent's, starts from the same facts.
 
-- **The workspace** is the one this connection reaches, picked when the person signed in. Owners' and editors'
+- **The workspaces** you reach are the ones the person ticked when they signed in. With several, name a project as
+  `workspace/project` and pass `workspace` to a call that has no project. To add or remove one, the person signs you
+  in to Doku again and ticks the ones you should have: give them the steps in the app you run in. Owners' and editors'
   agents finish setup; a member's agent only reads.
 - **A project** is one domain. Its details live in Doku's data, the same for the sandbox and Production: the
   marketing document, the market (the home market Doku researches), the competitors and the brand's other names.
@@ -22,7 +24,7 @@ Setup teaches Doku what the product is, so every later job, yours or another age
 ## Connect first
 
 If you don't have the Doku tools yet, add Doku's MCP server, or ask the person to. They sign in once, in their browser,
-and pick the workspace. Someone new to Doku names their workspace first, then approves you; the project is yours to
+and tick the workspaces you may work in. Someone new to Doku names their workspace first, then approves you; the project is yours to
 create next.
 
 If your client can't open that sign-in, sign in with a device code: the `device_authorization_endpoint` in the OAuth
@@ -57,6 +59,8 @@ approve you shows your name and logo; without it, only "the Doku agent".
 
 ## Who decides
 
+- **Workspaces are kept apart.** They can belong to different clients: use one's data, documents or decisions in
+  another only when the person asks for it.
 - **Setup choices are the person's.** Record sandbox, paymentsNotApplicable (with their reason), noAds, domainLater
   and sourcesLater only on their words: each changes what Doku waits for and what their Home shows, so a guess hides
   a gap they meant to close.

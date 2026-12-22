@@ -2,6 +2,14 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.1.0
+
+- One sign-in can cover several workspaces: tick the ones your agent may work in, and sign in again to change them. The
+  `onboarding` skill says how to name a project when there are several (`workspace/project`), and to keep one
+  workspace's data out of another unless you ask.
+- The README is plain text: the steps for adding Doku to each app are on the Your agent page in Doku, where they stay
+  current.
+
 ## 3.0.8
 
 - The `aeo` skill says Doku asks the same four questions about each brand in an answer on every project, sentiment's two
@@ -71,7 +79,7 @@ so update anything of yours that calls them by name.
   `connectors_list`. Playbooks are `playbooks_search` and `playbooks_get`.
 - Google Ads, Meta Ads, Search Console, GA4, Stripe and Polar operations, and Doku's rarely used ones, are now in a
   catalogue. Find them with `operations_search`, read one with `operations_get`, and call it with `operations_read`
-  or `operations_run`, by an id such as `google_ads.query` or `audit.run`.
+  or `operations_run`, by an id such as `google_ads.query`.
 - Everyday ad work uses the `ads_*` tools, the same on Google Ads and Meta Ads: list accounts, campaigns, ad groups,
   ads and negatives, and set status, budget, bidding and URL tags.
 - Every write takes `check: true` to validate and preview without applying, and an `idempotencyKey` (a new key per
@@ -84,6 +92,6 @@ so update anything of yours that calls them by name.
 
 ## 1.0.0
 
-- The first public version. Doku's MCP server at `https://mcp.usedoku.com`, signed in with OAuth, and six skills:
+- The first public version. Doku's MCP server, signed in with OAuth, and six skills:
   `onboarding`, `stack`, `landing-page`, `page-sets`, `forms` and `tracking`. Growth playbooks come through the MCP
   connection with `playbook_search` and `playbook_get`, so a new playbook reaches you without a plugin update.
