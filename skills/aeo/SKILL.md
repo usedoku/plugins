@@ -12,10 +12,10 @@ What lives where:
   order, what it cites and the searches it made.
 - **Competitors** are data the project keeps for every channel. Brands an answer names are counted against them;
   brands the answers keep offering that aren't competitors yet come back as suggestions.
-- **How answers are read** is code. The project's readings (yes/no questions about each brand named, such as whether
-  the answer recommends it) and its dimensions and topics, which group prompts, live in the site's code and change
-  through a sandbox, as the `site` skill says. Doku's own two readings, whether a brand is offered and whether it is
-  the top pick, are fixed.
+- **How answers are read.** Doku asks four yes/no questions about each brand named, fixed and the same on every
+  project: whether it is offered, the top pick, recommended, and given a drawback. The last two are sentiment. A
+  project's extra questions, and its dimensions and topics, which group prompts, live in the site's code and change
+  through a sandbox, as the `site` skill says.
 - **One-off checks** with `prompts.check` ask the assistants once, untracked, for the workspace's credits. They are
   kept apart and never count in the tracked numbers.
 - **AI crawler reads** are counted on every page Doku serves from the first visit, and on the customer's own site

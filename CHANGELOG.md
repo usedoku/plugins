@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.0.8
+
+- The `aeo` skill says Doku asks the same four questions about each brand in an answer on every project, sentiment's two
+  among them, and that a project adds only its own beside them.
+
 ## 3.0.7
 
 - The `analytics` skill says your agent makes project keys with `stack.keys_create`: a sandbox key it sees, or a
