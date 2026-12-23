@@ -10,17 +10,17 @@ differently:
 
 - **Watched, stored, free to read.** Tracked keywords (one text in one market, checked weekly or daily in Google's
   top 100, on the plan's keyword slots); Search Console's search data, synced nightly once the person connected it;
-  each page's index status, checked daily by Doku; the project's and watched competitors' backlinks, read weekly; the
-  hosted audit's weekly crawl of Production. All of it is data, the same in every environment, and Analytics and the
-  stored tools read it at no cost.
+  each page's index status, checked daily by Doku; the backlinks of the project and the competitors chosen for
+  Backlinks, read weekly; the hosted audit's weekly crawl of Production. All of it is data, the same in every
+  environment, and Analytics and the stored tools read it at no cost.
 - **Looked up once, paid or rationed.** Keyword research, the results ranking for a keyword, a domain's ranked
   keywords and a domain's backlink summary spend the workspace's credits per call. A live Search Console query or a
   page inspection spends Google's quota for the property, which Doku's own daily checks share.
 - **Code.** The audit's rules (Doku's and the project's own, with their severities), the insights that look for
   search opportunities, and the topics and clusters every search report groups by live in the site's code: changed in
   a sandbox and promoted like any page, as the `site` skill says.
-- **Data the person keeps.** Tracked keywords and competitors. A competitor's domains feed rank comparisons, the
-  backlink watch and suggestions from what outranks the project.
+- **Data the person keeps.** Tracked keywords and competitors. Competitors are one list, each used in the areas chosen
+  for it: Search brings rank comparisons, the keywords they rank for and their site speed; Backlinks their weekly links.
 
 ## How the work goes
 
@@ -37,7 +37,7 @@ project's own rankings come from Search Console and tracked keywords, free and G
 research on its own domain.
 
 **Tracking:** `keywords_track` adds, changes and removes tracked keywords and says the slots left; new ones are
-checked at once, then on their schedule. Tracking a competitor's place needs no slot of its own: add the competitor.
+checked at once, then on their schedule. Tracking a competitor's place needs no slot of its own: choose it for Search.
 
 **Indexing and sitemaps:** Doku submits each placement's sitemap to Search Console itself once the placement is
 live, and `stack_get` says how Google read each. `search_console.submit_sitemap` is for a sitemap of the site's own,
@@ -54,6 +54,9 @@ off; the answer names the free local tool that runs the same rules.
   need the first 10 results or the first 100 rows), and say what a round of research cost when you report it.
 - **Tracking is the person's list.** Add, change or remove tracked keywords when they asked for that, or after they
   agree to what you propose. An immediate re-check costs money: ask first.
+- **Which competitors are read is the person's choice.** In Search and Backlinks nothing is read of a competitor until
+  it's chosen there, and each project has limited places. When the work needs one and nobody is chosen, propose who and
+  why, and choose them once the person agrees.
 - **Connecting Search Console is the person's.** Without it, Search Console's data and the indexing checks wait;
   `stack_check` gives the step to send them.
 - **Code changes go through the sandbox.** A title, a redirect, an audit rule's severity: the `site` skill's

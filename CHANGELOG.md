@@ -2,6 +2,12 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.1.3
+
+- The `seo`, `aeo` and `ppc` skills know that each competitor is used only in the areas chosen for it (AI answers,
+  Search, Backlinks, Ads), and propose who to follow and ask you before choosing.
+- The `onboarding` skill starts your competitors in AI answers alone and leaves the other areas for when you need them.
+
 ## 3.1.2
 
 - The `ppc` skill says what decides whether an ads change asks you first: the permission an owner sets for each ad

@@ -10,8 +10,9 @@ What lives where:
 - **Tracked prompts** are data: one text in one market, asked every day of each assistant Doku captures in that
   market, on the plan's prompt slots, never credits. Every run is stored with its text, the brands it names in
   order, what it cites and the searches it made.
-- **Competitors** are data the project keeps for every channel. Brands an answer names are counted against them;
-  brands the answers keep offering that aren't competitors yet come back as suggestions.
+- **Competitors** are one list the project keeps, each used in the areas chosen for it. AI answers is on from the start
+  and has no limit of its own. Brands an answer names are counted against them; brands the
+  answers keep offering that aren't competitors yet come back as suggestions.
 - **How answers are read.** Doku asks four yes/no questions about each brand named, fixed and the same on every
   project: whether it is offered, the top pick, recommended, and given a drawback. The last two are sentiment. A
   project's extra questions, and its dimensions and topics, which group prompts, live in the site's code and change

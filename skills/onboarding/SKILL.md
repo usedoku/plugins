@@ -46,7 +46,8 @@ approve you shows your name and logo; without it, only "the Doku agent".
    market sells in another currency, or the person works in another time zone, propose the change, and on their yes
    make it in the site's code.
 5. **The competitors.** `competitors_set` with each one's name, domains and what you know (why the product wins,
-   pricing, weak spots) in notes; with none, an empty list. The brand's other names go in `projects_update`'s
+   pricing, weak spots) in notes; with none, an empty list. They start in AI answers alone: leave
+   Search, Backlinks and Ads for when the work first needs them. The brand's other names go in `projects_update`'s
    aliases. Later, `competitors.suggest` offers ones Doku saw in AI answers and rankings.
 6. **A starter list of prompts.** Once the brand, market and competitors are saved, draft the questions people ask AI
    assistants when they look for what the product does, try a few with `prompts.check`, and propose the list with a
