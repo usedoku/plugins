@@ -2,6 +2,17 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.1.2
+
+- The `ppc` skill says what decides whether an ads change asks you first: the permission an owner sets for each ad
+  account on Doku's Agent permissions page, with its daily limit.
+
+## 3.1.1
+
+- The `site` and `page-sets` skills look for an image your project already has before asking you for one, uploading one
+  or making one.
+- The `site` skill never shows a generated picture as your real product, a customer or someone on your team.
+
 ## 3.1.0
 
 - One sign-in can cover several workspaces: tick the ones your agent may work in, and sign in again to change them. The

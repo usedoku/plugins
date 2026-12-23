@@ -52,8 +52,8 @@ Doku the person tells you about (a launch, a price change) goes to `changes_crea
 
 **The customer's own site and server.** Links from Doku's pages to the project's own hosts carry the visit's ref, so a
 conversion there is credited to the page and version it came from. A site without GA4 measures with the Doku tag,
-the exact line `tracking_get` gives. The customer's server sends conversions with a project key (`events:write`), or an owner's or
-editor's agent records one with `analytics.events_create`. Either way the event is declared in Production first.
+the exact line `tracking_get` gives. The customer's server sends conversions with a project key (`events:write`), or an
+agent whose person may manage the project records one with `analytics.events_create`. Either way the event is declared in Production first.
 
 ## Who decides
 

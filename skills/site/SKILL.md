@@ -56,15 +56,14 @@ redirecting.
 ## Who decides
 
 - **What goes live is the person's.** Publish to Production only when they ask for it. Promote is theirs, from
-  Waiting for you on the project's Home, where builds, content drafts and proposals wait in one place; an owner or
-  editor acts there. Call `builds_promote` only when they ask you to and the project lets agents promote.
+  the Inbox on the project's Home, where builds, content drafts and your requests wait in one place. Call `builds_promote` only when they ask you to and your permissions let you put changes live.
 - **Which build.** A newer Production publish from your branch replaces your older one still waiting. Builds from
   other branches wait beside yours: when several wait, say which one to promote and why.
 - **Where pages live.** A page group's first promote needs its placement: ask the person where the group goes. A
   new group means a new placement, so put a page in an existing group unless they want a new place.
-- **Where the site is served, in Production**, follows the project's "Agents can change where the site is served",
-  off by default. Where it's off, a host redirect or placement change is recorded as a proposal: give a why, and tell
-  the person, who applies or dismisses it in Waiting for you.
+- **Where the site is served, in Production**, follows your permission to change the domain and addresses, which asks
+  by default. Where it asks, the change waits as a request for 7 days and Doku makes it once it's allowed: tell the
+  person what waits and where they answer.
 
 ## What things mean
 
@@ -85,5 +84,7 @@ redirecting.
   Production is their customers' site.
 - Write from the marketing document and what the person told you. Don't invent prices, reviews, numbers or logos,
   or copy another site's words: the page speaks for the person in public.
+- Before you ask for an image, upload one or make one, look in `media.list` for one the project already has. Never
+  show a generated picture as the real product, a customer or someone on the team: visitors take it for a photo.
 - Save early and show the person as you go: they follow your Working copy, not your messages.
 - Resolve a conflict keeping both sides' work: main's side is already live, so dropping it undoes someone's change.

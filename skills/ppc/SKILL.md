@@ -1,6 +1,6 @@
 ---
 name: ppc
-description: "How Doku runs a project's Google Ads, Meta Ads and TikTok Ads: the shared ads verbs, the catalogue for everything else, approvals at the level the person set, spend safety, conversions sent to the ad platforms and URL tags. Use when a person wants to pause, launch, budget, bid on, exclude searches from or tag their ads, asks what their campaigns spend or bring in, or wants conversions counted on an ad platform. Not for site traffic or dashboards (analytics) or organic search (seo)."
+description: "How Doku runs a project's Google Ads, Meta Ads and TikTok Ads: the shared ads verbs, the catalogue for everything else, the permissions that decide what asks a person, spend safety, conversions sent to the ad platforms and URL tags. Use when a person wants to pause, launch, budget, bid on, exclude searches from or tag their ads, asks what their campaigns spend or bring in, or wants conversions counted on an ad platform. Not for site traffic or dashboards (analytics) or organic search (seo)."
 ---
 
 # Paid ads with Doku
@@ -14,8 +14,8 @@ Doku works on the ad accounts the person connected and attached to the project. 
 - **Which conversions go to the platforms** is code: the site's conversions file names each one's destinations, and
   the site's config names the Meta and TikTok pixels. It takes effect at promote, from Production only: a sandbox
   sends Meta and TikTok a test event and Google nothing.
-- **The person's level on each connection** (read, standard or full) is a setting the person changes on Doku's
-  connections page, never you: it is their guard on what agents may spend.
+- **The permission for each ad account** (read, ask or allow, with a daily limit) is set by an owner on Doku's Agent
+  permissions page, never by you: it is their guard on what agents may spend.
 
 ## How the work goes
 
@@ -36,14 +36,13 @@ and previews it without applying anything: use it when the person wants to see a
 
 ## Who decides
 
-- **The level.** Each member has one per connection. On read, Doku only reads. On standard, pauses and negatives run
-  at once, and anything that spends money, changes what serves or removes waits for the person: turning on, budgets,
-  bids, keywords, new campaigns and ads, edits to ads and conversion actions, removals. On full, changes run at once.
-  Doku validates every change with the provider first, so one the provider refuses is never asked.
-- **A waiting change has not happened.** Tell the person what waits, in the answer's words, and that they approve it
-  on the page the answer links, signed in as themselves, within about 15 minutes. Once they say they've answered,
-  `approvals_run` runs it, or says they declined. Calling the write again opens a second approval for the same
-  change.
+- **The permission.** Each role has one per ad account. On read, Doku only reads. On ask, a change to ads that run
+  waits for a person. On allow it runs at once, and what raises the day's budgets does so only within the daily limit.
+  A change to ads that aren't running, such as a new campaign, made paused, never asks; removing always does. Doku
+  validates every change with the provider first, so one the provider refuses is never asked.
+- **A waiting change has not happened.** Tell the person what waits, in the answer's words, who can answer it and the
+  page it links. It waits 7 days, and Doku makes it as soon as it's allowed. `approvals_run` says how it stands and
+  what came of it; it starts nothing. Asking for the same change again gives the same request.
 - **The person's yes comes before you spend.** A budget, a bid target, turning a campaign on or applying Google's
   recommendations spends money; do it only when they asked for that change. New campaigns are made paused on every
   platform, and turning one on is a separate step the person agrees to.
@@ -75,7 +74,7 @@ and previews it without applying anything: use it when the person wants to see a
 
 ## Rules
 
-- Change ad accounts only through Doku's tools: they validate with the provider, apply the person's level and record
+- Change ad accounts only through Doku's tools: they validate with the provider, apply your permissions and record
   each change. Meta's own ads server, if the person added it, is for Meta-only insight, never changes.
 - Report what waits as waiting, never as done: nothing has changed in the account until the person approves.
 - Ask before any change nobody asked for, and before anything that spends or removes.

@@ -32,7 +32,7 @@ Doku plugs into the site and accounts the person already has. What there is:
    - **The domain.** The person connects the host. On Cloudflare Doku sets the domain up itself; on Vercel you add
      Doku's middleware to the site and deploy, as the step says. The domain is done once Doku answers on it.
    - **A new address for pages.** `stack.placements_set` with the host and prefix. Its answer is done, waiting for an
-     approval, waiting for Doku's check, or a proposal; by hand, it spells out the record or rewrite to add. Moving a
+     approval, or waiting for Doku's check; by hand, it spells out the record or rewrite to add. Moving a
      group between addresses the project already serves, and a group's first placement at its first promote, are the
      `site` skill's.
    - **Crawlers.** Doku sets the method from the host when it sets the domain up; `stack.crawlers_set` only changes it,
@@ -51,7 +51,7 @@ Doku plugs into the site and accounts the person already has. What there is:
   it up by hand. Change nothing before their yes.
 - **Anything made at a provider asks first**: a DNS record, a route, a Worker, a key, or taking one back. The answer
   says so; tell them what they'll see (each change as a ticked line they can untick) and give the link. Nothing is
-  made until they allow it, whatever the project's settings say. Then `approvals_run` says what ran; a line marked
+  made until they allow it, whatever your permissions say; then Doku makes it, and `approvals_run` says what ran; a line marked
   yours is yours to do now.
 - **Steps marked for the person are theirs**: signing in, approving, their registrar or DNS. You can't connect an
   account for them.

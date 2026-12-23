@@ -45,8 +45,8 @@ A form is code; what it collects is data.
 
 ## Who decides
 
-- **In Production** anyone on the project reads. Writes need an owner's or editor's agent, and the answer says when
-  the project leaves one to the person instead.
+- **In Production** anyone on the project reads. Your permissions decide a write: it runs, waits for a
+  person to allow it, or is refused, and the answer says which.
 - **Deleting for good** (`forms.submissions_delete`, `forms.fields_data_delete`) waits for the person's yes: there is
   no undo, and it's recorded in the audit log.
 - **Applying a recompute** waits until the person has seen the dry run: a derived field may call an outside service

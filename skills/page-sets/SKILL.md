@@ -24,7 +24,8 @@ A page set is a collection and the pages that read it. Its code and its items tr
    sandbox open while you write items.
 3. **Write a few items, then look.** Open one item's page with `links_create` (kind preview), show the person with
    `links_create` (kind dashboard), and write the rest in batches only once those read well. An item's own image is
-   an upload (`uploads_create`, kind media); an image every page shares, such as a logo, is a file in the code.
+   one the project has (`media.list`) or an upload (`uploads_create`, kind media); an image every page shares, such
+   as a logo, is a file in the code.
 4. **Code to Production first.** Production takes items only for a collection its live build declares, so the code
    is published and promoted before any item goes across (the `site` skill).
 5. **Then the items.** `collections.items_copy` from your sandbox to Production brings them as drafts, keeping their
@@ -38,8 +39,8 @@ in the code, so stored values follow it, not done by writing every item again.
 
 ## Who decides
 
-- **Making items live is the person's**, as a promote is. Call `items_publish` only when they ask you to and the
-  project lets agents promote. Otherwise the collection waits under Content in Waiting for you, where they publish
+- **Making items live is the person's**, as a promote is. Call `items_publish` only when they ask you to and
+  your permissions let you put changes live. Otherwise the collection waits under Content in Waiting for you, where they publish
   it in one click: tell them, with the link the answer gives.
 - **Other people's drafts.** Production's drafts are shared: the publish answer marks changes that aren't yours.
   Tell the person about those before they publish.
