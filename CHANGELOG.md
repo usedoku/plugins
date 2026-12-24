@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.1.4
+
+- The `forms` skill knows that a form can email people about each submission: only you say who gets the emails, in
+  Settings › Connectors, and only Production emails them.
+
 ## 3.1.3
 
 - The `seo`, `aeo` and `ppc` skills know that each competitor is used only in the areas chosen for it (AI answers,
