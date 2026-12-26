@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.1.5
+
+- The `analytics` skill reads insights as findings: problems and opportunities, each with when it first appeared.
+  Guards are gone; a rule on ad spend is a live insight, and Doku no longer pauses ads by itself.
+
 ## 3.1.4
 
 - The `forms` skill knows that a form can email people about each submission: only you say who gets the emails, in

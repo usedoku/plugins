@@ -29,8 +29,8 @@ from your working copy and never belong in Production's numbers.
 4. Last, a live read from the catalogue (`ga4.query`, `search_console.query`, `google_ads.query`, `meta_ads.query`,
    `stripe.query`, `polar.query`): only for today, days past `through`, or a dimension the sync doesn't keep.
 
-**What to work on.** Start at `insights_list` and `insights_get`: the project's recurring checks, already run, each
-with its next step. `inbox_list` holds what waits for a person. When the question spans channels, add the worst groups
+**What to work on.** Start at `insights_list` and `insights_get`: what the project's insights found, problems and
+opportunities, each finding with when it first appeared and its next step. `inbox_list` holds what waits for a person. When the question spans channels, add the worst groups
 of `audit_findings_list` (the `seo` skill covers the audit). Don't recompute what an insight holds; a new recurring
 check is a new insight file.
 
