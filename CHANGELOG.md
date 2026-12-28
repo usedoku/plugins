@@ -2,6 +2,12 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.3.0
+
+- The `onboarding` skill saves what setup waits for first, then fills the rest of the guides and suggests the first facts
+  about your business. What only you know comes last, asked together: your strategy, which facts are right, and what you
+  tried before.
+
 ## 3.2.1
 
 - The `forms` skill knows that a Google Sheets account opens only the sheets you choose for the project, and asks you to

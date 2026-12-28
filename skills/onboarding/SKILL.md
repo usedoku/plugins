@@ -38,26 +38,36 @@ approve you shows your name and logo; without it, only "the Doku agent".
 1. **Find or create the project.** `projects_list`; match the repository's domain, and ask when you can't tell which
    project it is. With none, `projects_create` with the domain from the repository, or ask the person for it.
 2. **Read before you ask.** Read the repository and the live site first; ask the person only for what neither says.
-   Save each detail as soon as you have it: the person may be watching their setup fill in on Doku's dashboard.
-3. **The guides.** `guides_get`: every project has five, and each empty section says what belongs in it. Write what the
-   site's own copy, docs, reviews and pictures support with `guides_set`: the product, the customers, how it sounds and
-   how its images look. What we sell and Who buys must have content. Then ask the person about the marketing strategy
-   (goals, what a customer is worth, what comes first, what they won't do): no site says it.
-4. **The market.** `projects_update` with the market and the revision. Then read `tracking_get`'s measuring: when the
-   market sells in another currency, or the person works in another time zone, propose the change, and on their yes
-   make it in the site's code.
-5. **The competitors.** `competitors_set` with each one's name, domains and what you know (why the product wins,
-   pricing, weak spots) in notes; with none, an empty list. They start in AI answers alone: leave
-   Search, Backlinks and Ads for when the work first needs them. The brand's other names go in `projects_update`'s
-   aliases. Later, `competitors.suggest` offers ones Doku saw in AI answers and rankings.
-6. **A starter list of prompts.** Once the brand, market and competitors are saved, draft the questions people ask AI
-   assistants when they look for what the product does, try a few with `prompts.check`, and propose the list with a
-   line on why each. This step never blocks setup.
-7. **The offers.** With the details in, `projects_list` or `projects_get` points to `stack_check`, the setup view.
+   Save each thing as soon as you have it: the person watches it fill in on Doku's setup page, in the order below, and
+   tells you what's off.
+3. **What setup waits for, first.** Four things, all from the site:
+   - What we sell, in the product guide, and Who buys, in the customers guide (`guides_get`, then `guides_set`).
+   - The market: `projects_update` with the market and the revision. Then read `tracking_get`'s measuring: when the
+     market sells in another currency, or the person works in another time zone, propose the change, and on their yes
+     make it in the site's code.
+   - The competitors: `competitors_set` with each one's name, domains and what you know (why the product wins,
+     pricing, weak spots) in notes; with none, an empty list. They start in AI answers alone: leave Search, Backlinks
+     and Ads for when the work first needs them. The brand's other names go in `projects_update`'s aliases. Later,
+     `competitors.suggest` offers ones Doku saw in AI answers and rankings.
+4. **The rest of the guides.** Every project has five, and each empty section says what belongs in it. Only the
+   marketing strategy waits for the person. How it sounds is in the way the site's copy reads, and how its images look
+   is in its pictures and what it says about them: write what you see, and mark what you aren't sure of "To confirm:".
+5. **The facts.** `facts_list`, then `facts_set` with what a page or an ad would state as true: prices, what's
+   included, guarantees, certificates, places, opening hours. 10 to 30 where the site says that many, each with the
+   page it's on. They're only suggested until a person confirms them.
+6. **Stop and ask what only the person knows.** Ask here in the conversation, not on a page of the dashboard, and leave
+   the steps after this one until they've answered:
+   - The marketing strategy: goals, what a customer is worth, what comes first, what they won't do. No site says it.
+   - Which facts are right, prices and promises first. Send the ids they say yes to in `confirm`.
+   - What was tried or decided before. Save each as a learning (`learnings_set`) with why.
+7. **A starter list of prompts.** Draft the questions people ask AI assistants when they look for what the product
+   does, try a few with `prompts.check`, and propose the list with a line on why each. This step never blocks setup.
+8. **The offers.** With the details in, `projects_list` or `projects_get` points to `stack_check`, the setup view.
    Tell the person in a line each what the domain and the data sources give, and ask whether to set them up now; the
    `stack` skill sets them up. Record what they choose with `projects_update`.
-8. **Then the work.** Offer what fits: a page (`site`), a set of pages (`page-sets`), a form (`forms`), measurement
-   (`analytics`), or a growth job.
+9. **Then the work.** Offer what fits: a page (`site`), a set of pages (`page-sets`), a form (`forms`), measurement
+   (`analytics`), or a growth job. What Doku knows goes stale: the tidy-knowledge playbook goes over it about once a
+   month.
 
 ## Who decides
 
