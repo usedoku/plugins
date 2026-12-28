@@ -61,6 +61,6 @@ in the code, so stored values follow it, not done by writing every item again.
   means rewriting them.
 - Look at real pages before writing hundreds: a template or schema fix costs little on five items and a lot on five
   hundred.
-- Write from the marketing document, the person and sources you can name. Don't invent facts, prices or reviews:
+- Write from the guides for this collection (`guides_get` with work and collection), the person and sources you can name. Don't invent facts, prices or reviews:
   every page is a public claim. A field with no source stays empty.
 - Code before items in Production, and items' publish behind the person's yes.

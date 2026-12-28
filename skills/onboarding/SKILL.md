@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: Sets up a Doku project and what Doku knows about the product - connecting to Doku, the project for a domain, its marketing document, market, competitors, first tracked prompts and the person's setup choices. Use when someone wants to get started with Doku, add or set up a project, when Doku says setup is unfinished, or when the product, audience, market or competitors change. Not for the domain, hosting, crawlers or data sources (stack), or for building pages (site).
+description: Sets up a Doku project and what Doku knows about the product - connecting to Doku, the project for a domain, its guides, market, competitors, first tracked prompts and the person's setup choices. Use when someone wants to get started with Doku, add or set up a project, when Doku says setup is unfinished, or when the product, audience, market or competitors change. Not for the domain, hosting, crawlers or data sources (stack), or for building pages (site).
 ---
 
 # Set up a Doku project
@@ -12,8 +12,8 @@ Setup teaches Doku what the product is, so every later job, yours or another age
   in to Doku again and ticks the ones you should have: give them the steps in the app you run in. Owners' and editors'
   agents finish setup; a member's agent only reads.
 - **A project** is one domain. Its details live in Doku's data, the same for the sandbox and Production: the
-  marketing document, the market (the home market Doku researches), the competitors and the brand's other names.
-  Setup is finished once Product, Audience, the market and the competitors are in; Doku's other tools wait until then.
+  guides, the market (the home market Doku researches), the competitors and the brand's other names. Setup is
+  finished once What we sell, Who buys, the market and the competitors are in; Doku's other tools wait until then.
 - **Setup choices** live in Doku's data too, each on the person's word: try a sandbox first, payments or ads that
   don't apply, the domain or the data sources left for later.
 - **Measurement settings and the pages' languages** live in the site's code (currency, time zone, locales), changed in
@@ -39,9 +39,10 @@ approve you shows your name and logo; without it, only "the Doku agent".
    project it is. With none, `projects_create` with the domain from the repository, or ask the person for it.
 2. **Read before you ask.** Read the repository and the live site first; ask the person only for what neither says.
    Save each detail as soon as you have it: the person may be watching their setup fill in on Doku's dashboard.
-3. **The marketing document.** `documents_get`, write what you found under its headings as they are, then
-   `documents_set` (kind marketing) with the revision you read. Product and Audience must have content; Positioning,
-   Voice, Objections and Customer language get what the site's own copy, docs and reviews support.
+3. **The guides.** `guides_get`: every project has five, and each empty section says what belongs in it. Write what the
+   site's own copy, docs, reviews and pictures support with `guides_set`: the product, the customers, how it sounds and
+   how its images look. What we sell and Who buys must have content. Then ask the person about the marketing strategy
+   (goals, what a customer is worth, what comes first, what they won't do): no site says it.
 4. **The market.** `projects_update` with the market and the revision. Then read `tracking_get`'s measuring: when the
    market sells in another currency, or the person works in another time zone, propose the change, and on their yes
    make it in the site's code.
@@ -60,7 +61,7 @@ approve you shows your name and logo; without it, only "the Doku agent".
 
 ## Who decides
 
-- **Workspaces are kept apart.** They can belong to different clients: use one's data, documents or decisions in
+- **Workspaces are kept apart.** They can belong to different clients: use one's data, guides or learnings in
   another only when the person asks for it.
 - **Setup choices are the person's.** Record sandbox, paymentsNotApplicable (with their reason), noAds, domainLater
   and sourcesLater only on their words: each changes what Doku waits for and what their Home shows, so a guess hides
@@ -73,12 +74,13 @@ approve you shows your name and logo; without it, only "the Doku agent".
 
 ## What things mean
 
-- **An empty section is an honest answer.** Leave a marketing section empty and say so rather than fill it: every
-  page and answer later written from the document repeats what it claims.
+- **An empty section is an honest answer.** Leave a guide's section empty and say so rather than fill it: every page,
+  image and ad made from the guide later repeats what it claims.
 - **Left for later isn't done.** The domain or the data sources left for later stay on the project's Home, and
   promoting to Production still waits for them, sandbox or not.
-- **The marketing document is for facts about the product.** A choice you made that the next agent needs, with why,
-  is a decision (`documents_set`, kind decision).
+- **Four places, four jobs.** How to work goes in a guide. What's true about the business (a price, a claim, a date) is
+  a fact, and a person confirms it. What a test showed, or why something was chosen, is a learning. What happened on a
+  day goes on the timeline. A confirmed fact wins over a guide, and a guide over a playbook.
 
 ## Rules
 

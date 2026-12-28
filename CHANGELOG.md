@@ -2,6 +2,15 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.2.0
+
+- The marketing document is now five short guides: what you sell, who buys, your strategy, how you sound and how your
+  images look. Your agent reads the ones for the work before it starts, and you can add your own for one collection or
+  campaign.
+- What tests and campaigns showed, and what you decided, are saved as learnings your agent searches before it chooses.
+- The `onboarding` skill fills in the product and customers guides, and the `site` and `page-sets` skills read the
+  guides for the page or collection they work on.
+
 ## 3.1.5
 
 - The `analytics` skill reads insights as findings: problems and opportunities, each with when it first appeared.

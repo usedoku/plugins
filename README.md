@@ -28,7 +28,7 @@ Then ask your agent to set up your Doku project, or to build a landing page.
 | Part               | What it does                                                                    |
 | ------------------ | ------------------------------------------------------------------------------- |
 | MCP server         | Doku's MCP server. Signing in is OAuth                                          |
-| `onboarding` skill | Set up a project: the marketing document, the market and the competitors        |
+| `onboarding` skill | Set up a project: its guides, the market and the competitors                    |
 | `stack` skill      | The domain and how pages reach it, AI crawler counts and data sources           |
 | `site` skill       | Change the site's code from the sandbox to Production: pages, tests, redirects  |
 | `page-sets` skill  | Programmatic page sets: pages made from a collection's items, with search       |
