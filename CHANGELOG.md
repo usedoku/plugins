@@ -2,6 +2,11 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.2.1
+
+- The `forms` skill knows that a Google Sheets account opens only the sheets you choose for the project, and asks you to
+  add one before the code names it.
+
 ## 3.2.0
 
 - The marketing document is now five short guides: what you sell, who buys, your strategy, how you sound and how your

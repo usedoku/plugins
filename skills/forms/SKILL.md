@@ -25,8 +25,8 @@ A form is code; what it collects is data.
 
 1. Ask what the form is for, what each answer is used for, and where submissions should go.
 2. If a destination needs a slot no account fills, ask the person to attach one in Settings › Connectors; Promote waits
-   for it, and for an email slot until the person has said there who gets the emails. Code in every sandbox and in Production can read any sheet that account opens: ask for one that holds only
-   the sheets the site should read.
+   for it, and for an email slot until the person has said there who gets the emails. A Google Sheets account opens only
+   the sheets the person chose for the project: ask them to add a sheet there before the code names it.
 3. In your sandbox, declare the form from the framework's docs on forms and render it on its page. Then the `site`
    skill's workflow: write reports, the site check, commit.
 4. Try it yourself in your sandbox: send one submission as the forms doc shows, read it with `submissions_get`, and
