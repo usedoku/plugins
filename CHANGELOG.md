@@ -2,6 +2,12 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.4.0
+
+- The `site` skill sets your site's colours, fonts and corners from your own site before the first page, and shows you.
+- The `page-sets` skill says when a page's text is better with a table, a diagram, a chart or an image, and that a page
+  that needs none has none.
+
 ## 3.3.0
 
 - The `onboarding` skill saves what setup waits for first, then fills the rest of the guides and suggests the first facts

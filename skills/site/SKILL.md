@@ -29,16 +29,18 @@ own link:
 
 1. Open the sandbox with `sandbox_set`. Read the framework docs it points to before writing: they match the
    version this site uses, so they win over what you remember. Look at the pages and components already there.
-2. Write a first version straight away (`files_set`), then grow it a section at a time: nothing shows the person
+2. Before the project's first page, set the theme's colours, fonts and corners from the customer's own site, and show
+   the person: a page is theirs by its look before anyone reads it.
+3. Write a first version straight away (`files_set`), then grow it a section at a time: nothing shows the person
    until your first write. Keep writing until the report is clean. Send `links_create` (kind dashboard) after the
    first clean version and after each change they asked for.
-3. Run Doku's site check through `commands_run` (its description names it): it is everything a publish would refuse.
+4. Run Doku's site check through `commands_run` (its description names it): it is everything a publish would refuse.
    Commit with a message that says what changed and why.
-4. For someone without a login: `builds_publish` to your sandbox, follow it with `builds_get`, then
+5. For someone without a login: `builds_publish` to your sandbox, follow it with `builds_get`, then
    `links_create` (kind share).
-5. When the person asks for it live: merge main if it moved (`sandbox.update`), `builds_publish` to Production with
+6. When the person asks for it live: merge main if it moved (`sandbox.update`), `builds_publish` to Production with
    a title they will read, follow it with `builds_get`, and tell them it waits for them, with its review link.
-6. If a live build is wrong, `builds_rollback` goes back to an earlier one. It adds a revert commit, so main moves.
+7. If a live build is wrong, `builds_rollback` goes back to an earlier one. It adds a revert commit, so main moves.
 
 **When main moves.** A Production build is like a pull request into main: Promote merges it only while it contains
 main as it is now. Once another build goes live, or Production rolls back, a staged build is "Out of date". Merge

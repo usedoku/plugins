@@ -63,4 +63,6 @@ in the code, so stored values follow it, not done by writing every item again.
   hundred.
 - Write from the guides for this collection (`guides_get` with work and collection), the person and sources you can name. Don't invent facts, prices or reviews:
   every page is a public claim. A field with no source stays empty.
+- In a page's text, use a table to compare, a diagram for steps or a decision, a chart for numbers over time, and an
+  image to show something real. None is decoration: a page that needs none has none.
 - Code before items in Production, and items' publish behind the person's yes.
