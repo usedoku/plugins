@@ -25,11 +25,21 @@ come from `analytics_query` (the ads metrics by platform, campaign, ad group or 
 `google_ads.query`, `meta_ads.query` and `tiktok_ads.report_get` through `operations_read`, are for what the sync
 doesn't hold: today, a level or breakdown it doesn't keep, or checking a disagreement.
 
+**Find keywords for ads.** `keywords_search` for ads asks Google's own Keyword Planner, free, with bids in the
+account's currency. Never compare those bids with another currency's prices. Pick the ones worth using with why, and
+say where each would go before you add any: the ad group, the match and the bid.
+
 **Change.** Use an `ads_*` verb when one fits: status, budget, bidding, negatives and URL tags mean the same on every
 platform that has them, one object per call, so loop for several. Everything else (creating campaigns, ad groups, ads
 and keywords, targeting, device bids, renames, removals, audiences, conversion actions, rules and tests) is a catalogue
 operation: describe the job to `operations_search`, then pass the id it gives to `operations_run`. Don't search the
 catalogue for what a verb already does; it costs several calls for the same change.
+
+**Block a search.** `ads.search_terms_list` (`operations_read`) gives the searches that spent without a conversion, what
+blocks each, the shared negative lists (buckets, like Jobs or Free) and the searches the person keeps. Group what you
+propose by bucket: a word on a list holds in every campaign using it. Look before each block with `check: true`: its
+answer says which past searches it would have stopped. Say them, and stop for one that converted. When the person says a
+search is fine, keep it (`ads.search_terms_set`): never propose a kept one again.
 
 **Answer.** A write answers `done`, `waiting` or `refused`. `check: true` first validates the change at the provider
 and previews it without applying anything: use it when the person wants to see a change before it's made.

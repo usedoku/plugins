@@ -2,6 +2,15 @@
 
 Every version of the Doku plugin, newest first. Claude Code offers an update when the version changes.
 
+## 3.5.0
+
+- The `ppc` skill sorts the searches your Google ads showed for: it proposes which to block, by bucket, says which past
+  searches a block would have stopped, and leaves alone the ones you keep.
+- The `ppc` skill finds keywords for your ads with Google's own Keyword Planner, free, and says why, where each would go
+  and at what bid before it adds any.
+- The `seo` skill looks at what was researched and picked before it buys more, and picks a short list of keywords, each
+  with why it fits your business.
+
 ## 3.4.0
 
 - The `site` skill sets your site's colours, fonts and corners from your own site before the first page, and shows you.

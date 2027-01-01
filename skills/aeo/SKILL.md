@@ -30,9 +30,12 @@ voice, rank, and the sources answers cite) split by assistant, prompt, brand or 
 competitors. `answers_list` reads the runs themselves: the figures over a window, the sources by share, and the
 newest runs with their text. Both read stored runs, free.
 
-**Tracking prompts:** read the list and slots with `prompts_track` first. Draft prompts the way people ask, try the
-ones you're unsure of with `prompts.check`, then propose the list with a line on why each, and track what the person
-agrees to. Each tracked prompt runs daily from the next run on; a new one has only a few answers for a while.
+**Finding prompts worth tracking:** look at what was checked and picked before you pay for more: it's kept, and free to
+read. Draft prompts the way people ask and try the ones you're unsure of with `prompts.check`. Pick the few worth
+tracking with `prompts_track`, each with why it matters to this business.
+
+**Tracking prompts:** read the list and slots with `prompts_track` first, propose the list with a line on why each, and
+track what the person agrees to. Each tracked prompt runs daily from the next run on; a new one has only a few answers for a while.
 
 **Changing how answers are read:** a new or changed reading is tried in the sandbox on about 20 of Production's
 recent answers, free. Promoting it re-reads the last 30 days of answers once, and the trial states that cost before

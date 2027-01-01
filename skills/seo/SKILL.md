@@ -31,8 +31,10 @@ keyword or site); `ranks_list` for each tracked keyword's place and history, wit
 project's. Only then the live `search_console.query`, for what the sync doesn't hold: today, the last days before
 `through`, a filter the stored table can't express. An empty live answer says nothing about the stored copy.
 
-**Choosing what a page should target:** `keywords_search` for demand and difficulty, then `serps_get` on the few
-keywords that matter, to see what kind of page wins. `ranked_keywords_list` shows what a competitor ranks for. The
+**Finding keywords and choosing what a page should target:** look at what was researched and picked before you buy
+more: it's kept, and free to read. Then `keywords_search` from a few words, a page or a site, for demand and
+difficulty, and `serps_get` on the few keywords that matter, to see what kind of page wins. Pick the few worth using
+with `keywords_track`, each with why it fits this business: a short list a person can act on, not everything found. `ranked_keywords_list` shows what a competitor ranks for. The
 project's own rankings come from Search Console and tracked keywords, free and Google's own, never from paid
 research on its own domain.
 
